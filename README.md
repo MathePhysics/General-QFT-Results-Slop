@@ -16,6 +16,15 @@ The results below hold for infinite-volume $\Phi^4_3$ in the high-temperature ph
 [factoriality]: Phi43/Phi43_Factoriality.pdf
 [equivalence]: Phi43/Phi43_Equivalence.pdf
 
+## Yang–Mills–Higgs theory
+
+The planar results assume the large-subtraction-mass construction for fixed $SU(N)$, $N\geq 2$, with one fundamental Higgs field and positive gauge and quartic couplings.
+
+| Problem | Result | Manuscript |
+|---|---|---|
+| Local algebras in two dimensions | In the Wilson-line vacuum net, every double-cone algebra is the hyperfinite type $\mathrm{III}_1$ factor. Every double cone contains a simple spacelike Wilson polygon with non-scalar based trace. | [Theorems A and B](YM-Higgs_2,3/Wilson_Factoriality_2D.pdf) · [Source](YM-Higgs_2,3/Wilson_Factoriality_2D.tex) |
+| Reconstruction in two and three dimensions | The stated Euclidean inputs give local nets and Wightman fields. In each unique-vacuum representation the radius argument gives factoriality at almost every proper radius. The planar density net and the three-dimensional nets retain this qualification. | [Theorems 1.1, 2.4 and 3.10](YM-Higgs_2,3/Haag_Kastler_2D_3D.pdf) · [Source](YM-Higgs_2,3/Haag_Kastler_2D_3D.tex) |
+
 ## Licence
 
 Original research material in this repository is licensed under [CC0-1.0](LICENSE). Third-party material retains its existing copyright and licence notices.

@@ -1,0 +1,2445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathrsfs}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\definecolor{ink}{HTML}{143047}
+\definecolor{accent}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Yang--Mills--Higgs theory \quad Planar factoriality}
+\fancyhead[R]{\small\color{accent}Research draft}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newcommand{\prooflink}[1]{\unskip\nobreak\hfil\penalty50\hskip1em%
+    \hbox{\normalfont\small\hyperref[proof:#1]{Proof, p.~\pageref*{proof:#1}}}%
+    \parfillskip=0pt\par}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAO}{\mathcal A}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\src}[2]{\href{https://github.com/Terinuva/Yang-Mills-Slop/blob/0fc0f768fd29ba092be860a420bf4c746488f20c/#1}{#2}}
+\newcommand{\dist}{\operatorname{dist}}
+\hypersetup{pdftitle={Factoriality of local Wilson algebras in two-dimensional Yang--Mills--Higgs theory}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Factoriality of local Wilson algebras\\[3pt]
+in two-dimensional Yang--Mills--Higgs theory\par}
+\end{center}
+
+\begin{abstract}
+Under the planar heat-kernel and reconstruction hypotheses, we prove
+that the Wilson-line algebra of every double cone in the one-fundamental
+$SU(N)$ model is the hyperfinite type $\mathrm{III}_1$ factor.
+The time-zero algebra on the base interval is maximal abelian
+in the double-cone algebra. The logarithmic fluctuations of the
+transported Higgs field allow us to separate scalar and electric
+variations of a line and show that each central projection is scalar.
+We also construct spacelike Wilson polygons with non-scalar based
+trace in every double cone.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\paragraph{Conventions.}
+We assume the \src{2d/planar/front.tex}{planar construction (P)}
+for one fundamental Higgs field, fixed $N\ge2$, positive gauge and
+quartic couplings and sufficiently large subtraction mass. We use
+its heat-kernel action, cell units and matched subtractions.
+We write H for \href{Haag_Kastler_2D_3D.pdf}{the reconstruction paper}.
+For $I=(c-R,c+R)$ put $D(I)=\{(t,x):|t|+|x-c|<R\}$ and
+$D_R=D((-R,R))$. A double cone is a Poincar\'e image of $D_R$.
+We write $T(t)=e^{-tH}$, $\omega(A)=(\Omega,A\Omega)$ and,
+for a bounded double cone $O$ and $\beta>0$,
+\[
+     \Theta_{\beta,O}(A)=e^{-\beta H}A\Omega,\qquad A\in\AAO(O).
+\]
+Nuclearity of all orders means that for each $p>0$ the map
+has a decomposition $\sum_j\ell_j(\cdot)\xi_j$ with
+$\sum_j(\|\ell_j\|\,\|\xi_j\|)^p<\infty$. For $0<p\le1$ write
+$\nu_p$ for the infimum of the $p$th root of this sum. For
+$p>1$ splitting a term into $m$ equal parts multiplies its
+contribution by $m^{1-p}$, so we use only summability in that
+range \href{https://arxiv.org/abs/math-ph/0412027}{(Fewster,
+Ojima and Porrmann)}.
+A subscript zero on a Euclidean spatial observation denotes its
+bounded representative on the reflection space. Affiliation means
+that every unitary of the commutant preserves the domain and
+commutes with the operator there.
+\clearpage
+
+\section{The Wilson net in two dimensions}\label{sec:planar-lines}
+
+On a spatial interval $I$ we transport the Higgs field to a
+common root $o\in I$ and smear the endpoints independently.
+For real $b,c\in C_c^\infty(I)$ write
+\begin{align}
+ Z_o(b)&=\int_I b(s)P_{o,s}\phi(s)\,\dd s,\\
+ L_I(b,c)&=Z_o(b)^*Z_o(c)
+  =\int_{I^2} b(s)c(t)\phi(s)^*P_{s,t}\phi(t)\,\dd s\,\dd t .
+ \label{bilocal}
+\end{align}
+Here $P_{o,s}$ is transport along $I$. Backtracking cancels
+the common part of the paths to $o$. For complex weights the
+first weight on the right is $\bar b$.
+
+We use the planar heat-kernel construction of P at fixed rank
+$N\ge2$ and the reconstruction and transfer estimates of H.
+The Wilson net $\AAO$ is generated on its cyclic vacuum space
+by the bounded characters of the real and imaginary parts of
+\eqref{bilocal}, the density characters, and their spacetime
+transforms. A polygon based at $p$ is admissible if its edges
+are spacelike and, apart from $p$, it lies in one of the two
+spacelike wedges with vertex $p$.
+
+\begin{mainresult}[Construction of the planar Wilson net]\label{main:two-build}
+The pairings \eqref{bilocal} exist in $L^2$ and their real
+and imaginary parts are affiliated with the corresponding
+local algebras. The net is additive, local, and Poincar\'e
+covariant, with positive energy, a unique vacuum, and a mass
+gap. The vacuum sector of the density subnet is a proper subspace.
+Every double cone contains operators creating nonzero
+charge-odd vectors.
+
+Straight line comparisons recover the Euclidean Wilson trace
+of each fixed polygon in every finite $L^p$. In Minkowski
+space they give unitary transport along polygonal paths with
+spacelike edges. For each admissible polygon $C\Subset O$,
+$W_p(C)\in\AAO(O)$. Every double cone contains a simple
+admissible polygon of positive area with non-scalar trace.
+\prooflink{two-build}
+\end{mainresult}
+
+\begin{mainresult}[Local structure in two dimensions]\label{main:two-structure}
+The vacuum is cyclic and separating for every double cone.
+For each bounded double cone $O$ and $\beta>0$ the map
+$\Theta_{\beta,O}$ is nuclear of all orders. Inclusions
+$\AAO(O_1)\subset\AAO(O_2)$ with $\overline{O_1}\subset O_2$
+are split. At every positive finite radius the double-cone
+algebra is the hyperfinite type $\mathrm{III}_1$ factor,
+\[
+                  \AAO(O)\simeq R_\infty .
+\]
+Wedges satisfy duality and the Bisognano--Wichmann relation.
+\prooflink{two-structure}
+\end{mainresult}
+
+The classification concerns the Wilson net. For the density
+net alone, H, Theorem~3.10, gives factoriality at almost every
+proper radius. Here the all-radius argument starts with
+H, Proposition~6.7. Its proof uses only the construction,
+local generation and point deletion below from this paper.
+In particular the fixed-circle comparison in H precedes the
+argument that the centre is trivial.
+The electric term in the energy of a line enters both the proof
+of factoriality in Section~\ref{sec:planar-factor} and the
+construction of a non-scalar trace in
+Section~\ref{sec:planar-polygons}.
+
+\subsection{The trace and its measure class}\label{sec:planar-trace}
+
+Work first in the interior of one coordinate rectangle in a
+cell frame. The test bound of P, (11.1), and its four-leg
+version in \src{2d/planar/physical.tex}{P, \S11}, give
+$\norm{\langle h,\phi\rangle}_{L^4}\leq C_s\norm h_{H^{-s}}$
+for $.99\leq s<1$ on a fixed compact set. As in that proof
+one may use input-dependent tests dominated in this norm by a
+local random variable with all fixed moments under the input
+reference law. This is a bound after averaging the inputs.
+We use only finitely many cells at a time.
+
+Approximate the line by a transverse smoothing kernel
+$\rho_\epsilon(y)=\epsilon^{-1}\rho(y/\epsilon)$ of mass one.
+Take the paths first along the line from $o$ to $s$ and then
+normally to $(s,y)$. For fixed gauge data set $w(s)=b(s)P_{o,s}$.
+By Fourier transformation in the two coordinates, for
+$0<\beta<s_*-\tfrac12$ and $.99\leq s_*<1$,
+\[
+ \norm{w\otimes(\rho_\epsilon-\delta_0)}_{H^{-s_*}}^2
+ \leq C\epsilon^{2\beta}\norm{w}_{L^2}^2
+       \int_{\R}(1+k^2)^{-s_*}|k|^{2\beta}\,\dd k .
+\]
+Here $\delta_0$ is the one-dimensional point measure in the
+normal coordinate. The true weight differs from
+$w\otimes\rho_\epsilon$ by the final short transport. Its norm
+in $L^1_y L^2_s$ is at most $C K\epsilon^\alpha\norm b_2$
+for $0<\alpha<2/5$ by the local path estimate of P, \S11.
+This mixed norm bounds $H^{-s_*}$ by the same Fourier
+calculation and Minkowski's inequality. The local constant $K$
+has all the required reference moments. If several frames are
+needed, partition the weight and transport each resulting
+vector to the chosen root along the interval. The connecting
+matrices are unitary.
+
+It follows that the bulk approximations are Cauchy in $L^4$,
+with error $O_b(\epsilon^{\min(\alpha,\beta)})$ for the vectors.
+H\"older gives $L^2$ convergence of the pairings. No point
+restriction of $\phi$ at an endpoint is used. For every fixed
+smoothing the observation is an invariant of the transported
+bulk variables of P. Its bounded characters are obtained by
+bounded continuous approximation. One can first truncate the
+vectors and then remove the truncation by the fourth moments.
+The result is measurable in every neighbourhood of the interval.
+
+For rotated lines rotate the complete smoothed prescription.
+P, \src{2d/planar/axes.tex}{Appendix C}, gives the joint laws
+for any finite list of these bulk probes, including rigid
+motions of their paths. Rotation of a single approximation
+difference preserves its norm. Thus the character approximation
+is uniform in angle. Continuity of the smoothed correlations
+and the uniform error give joint continuity in placement.
+For a lattice reflection square first keep the smoothing fixed,
+choose the lattice representatives inside the specified open
+quadrants in reflected pairs, take the plane limits of P and
+then let the smoothing vanish. These choices can be diagonalised
+on the same countable lists as in H.
+
+\paragraph{The law on a bounded interval.}\label{par:planar-row-law}
+Both gluing two overlapping intervals and analysing a central
+projection will require information about null sets on a row.
+We show that on every bounded interval $J$ the law of the
+transported scalar in a Haar root frame is equivalent to that
+of the free row with covariance
+\[
+       D(p)=\frac{1}{2\sqrt{m^2+p^2}}
+\]
+in each real colour. We may use a sufficiently large auxiliary
+spatial circle for this comparison.
+
+Translate the grid so the row passes through the middle of
+a band of unit cells. This leaves the law of the Gram data
+unchanged. We first work in the cell frames, retaining the
+gauge inputs of the cells meeting $J$ and their incident links.
+On each fixed large square the proof of H, Lemma 4.8,
+works for the scalar trace on the middle row, retaining
+the gauge inputs. Indeed translating the row in the free
+lift changes only temporal Fourier phases. The two band
+estimates on the linear link term apply for the same
+cellwise coefficients. The nonlinear weight is removed
+by the same bulk smoothing and restored by the same
+uniform integrability argument. The joint marginal is thus
+absolutely continuous with respect to the fixed local
+gauge reference times the free row restricted to $J$.
+
+For two large circles the restrictions of the free rows to
+$J$ are equivalent. One can compare both to the free line.
+Localise the covariance difference with smooth cutoffs equal
+to one on $\overline J$ and supported in a fixed larger
+arc. The nonzero spatial images and all their derivatives
+there are exponentially small as the circumference increases,
+by the massive Green kernel. After multiplication on either
+side by the inverse square root of the free row covariance
+the error still tends to zero in Hilbert--Schmidt norm.
+Indeed localisation to the fixed arc and integration by
+parts give arbitrary inverse powers of the two frequencies,
+with the reciprocal volume factors in the Fourier sums.
+Apply the covariance comparison of H, Lemma 4.8, on
+the circle, then restrict to $J$.
+
+On squares of sides $L,2L$ the total variation discrepancy
+for the fixed local patch is $O(e^{-cL})$. Indeed at finite mesh the
+cell-frame observation is a bounded randomisation of the
+original variables on the patch with a fixed collar. Keep the unit vertex
+gauges Haar distributed. Given the unit links and the
+internal links modulo gauges fixing the cell boundary,
+the refinement input law is disintegrated separately on
+each cell, by the product construction in P, \S2. Rotating
+the scalar coordinates to these frames has Jacobian one.
+The scalar weight depends on the selected representatives
+only through the gauge orbit of the joint configuration.
+Consequently the conditional randomisation is unchanged
+by this weight. Equivalently fix the unit vertices, put
+the boundary sublinks in their chosen geodesic gauges,
+and lift the sampled representative to the given
+configuration along an internal spanning tree rooted on
+the boundary. The gauge matching on this tree is unique.
+All operations are local, including the independent
+unit vertex choices, and preserve the supremum bound.
+
+For the comparison in either transfer direction put the
+patch in a strip of width $L/2$. The strip kernel is
+dominated by the empty kernel since the randomised test
+is bounded by one. Its normalised Hilbert--Schmidt norm
+is bounded, and the two possible empty complements differ
+from the same top projection by $O(e^{-cL})$ by H,
+(38). This is the circle comparison without a
+slit. At fixed periods pass first to finite lists of
+inputs and smears and use the bound on all bounded
+continuous tests. It extends to the full local sigma
+algebra by cylinder approximation. Summing over dyadic
+doublings gives total variation convergence. The weak
+limit on the determining lists is P's plane law, by the
+fixed-selection comparison and the uniform rooted tails
+of P, \S10 and Appendix A. Thus the plane joint law is
+also absolutely continuous with respect to the same
+product reference.
+
+For the reverse implication disintegrate over these local
+gauge inputs, using their actual marginal. For almost
+every such input the conditional density relative to the
+free row is nonnegative with integral one. Its positive
+set is invariant modulo Gaussian null sets under a
+countable dense family of smooth translations supported
+inside the cells. Indeed every smooth scalar row shift
+of this kind extends to a smooth bulk shift by a time
+cutoff, and P, Proposition 12.1, gives equivalence for
+both signs without changing the gauge inputs. The trace
+identity follows by smoothing first and using equivalence
+to pass to the limit in probability. Disintegration
+preserves the two null-set implications.
+
+The Cameron--Martin space of the reference row on $J$
+is the restriction of $H^{1/2}$ with the quotient norm.
+Finitely many points can be removed from the smooth shifts without changing
+their closed span. To see the critical exponent, take
+a smooth extension of a smooth shift to the upper
+half-plane near one point. Multiply it by a radial cutoff
+equal to zero up to distance $\epsilon^2$, to one beyond
+$\epsilon$, and affine in the logarithm of the distance
+between. The squared Dirichlet cost of the cutoff is at
+most $C/|\log\epsilon|$ by integrating
+$1/(u|\log\epsilon|^2)$ in the radial variable $u$.
+The other errors tend to zero by the shrinking support.
+Smooth the corners of the cutoff and apply the $H^1$
+trace inequality. This works at the cell seams and at
+the endpoints of $J$ too. Restricting to $J$ therefore
+gives the claimed density. Invariance of a measurable
+event extends to the closed shift span by continuity
+in Gaussian measure, first for bounded continuous
+cylinders, then by the bounded second moments of the
+normal likelihoods on bounded shift sets. In independent
+white coordinates such an event is independent of every
+finite set of coordinates, hence has probability zero
+or one. The positive set has nonzero probability, proving
+conditional equivalence.
+
+It remains to transport the row to one root. On the middle horizontal line each transport
+matrix is $C^\alpha$ for some $\alpha>1/2$, almost surely.
+Indeed for dyadic subintervals of this line the estimate
+in the last paragraph of P, \S2, uses the link bound
+and the endpoint gauge changes alone. The line is on
+every finer grid. The resulting bound on length $2^{-j}$
+is $K 2^{-j(1-1/64)}$. Dyadic chaining and multiplication
+across finitely many unit seams suffice. No estimate of
+this order for displacements transverse to the row is
+needed.
+
+To check preservation of the Gaussian class, extend the
+matrix function $U$ from the interval to a periodic
+unitary function of the same H\"older order by joining
+its two endpoint values smoothly on the remaining arc.
+Write $D$ for the free row covariance. The operator
+$D^{-1/2}UD^{1/2}$ is boundedly invertible, by the
+fractional difference norm of $H^{1/2}$ applied to
+$U,U^*$. It differs from $U$ by a Hilbert--Schmidt
+operator. In fact the squared norm of the difference
+is bounded by
+\[
+ C\sum_k |\widehat U(k)|^2 (1+|k|)\log(2+|k|).
+\]
+For a shift of Fourier index by $k$, sum
+$|\sqrt{D(j)/D(j+k)}-1|^2$ over $j$. Up to
+$2(1+|k|)$ in absolute value use
+$C(1+|k|)/(1+|j|)$, and thereafter $C k^2/j^2$.
+This proves the bound, finite because $U\in H^s$
+for $1/2<s<\alpha$. The covariance comparison of H,
+Lemma 4.8, now applies to the relative covariance
+$(D^{-1/2}UD^{1/2})(D^{-1/2}UD^{1/2})^*$.
+Products with the row distribution agree with the
+smoothed interpretation by the fractional multiplier
+bound. Integrating the conditional equivalences proves
+equivalence for the transported row itself.
+
+In particular, for any linearly independent real test weights
+the joint law of the columns is equivalent to Lebesgue measure
+in their real coordinates. Indeed strict positivity of $D$
+makes the free covariance matrix nonsingular. This proves at
+once that $N$ such columns form a complex basis almost surely,
+and $2N$ such columns form a real basis almost surely.
+
+\subsection{The line net and its time-zero algebra}\label{sec:planar-row}
+
+\begin{proposition}[Local generation]\label{enlarge}
+The line characters on an interval are generated by those on
+any open cover of the interval. Together with the density
+characters and their Poincar\'e transforms they generate an
+additive local net with cyclic and separating vacuum in each
+double cone. Its density sector is a proper subspace.
+\end{proposition}
+\begin{proof}
+
+We adjoin the line characters to the family of bounded
+letters in H, \S\S1.2--2.3. Since each character has modulus
+one, the transfer power estimate gives a contraction also for
+tilted segments between faces with positive margins. The spatial representatives
+multiply by the argument of H, Section~2.4, namely by
+separating the two letters by $T(\delta)$ and letting
+$\delta\downarrow0$ using the just-proved continuity.
+In particular for $X=\operatorname{Re}L_I$ or
+$\operatorname{Im}L_I$ the representatives of $\exp(iuX)$ form
+a strongly continuous unitary group. Its Stone generator is
+affiliated with the algebra generated by those representatives.
+Indeed the spectral projections belong to their von Neumann
+algebra by the spectral theorem.
+
+More explicitly assign the transformed generator $g\overline D_{2r}$
+when the reference segment lies in $[-r,r]$. The two-cut
+pairing in H uses only the lattice approximations in the open
+quadrants, their reflected products and convergence of the
+resulting norms. These hypotheses hold by the preceding argument.
+The continuation in H, \S2.2, uses only the rotated support
+bound $r|\sin\theta|$ and the contraction bound. Thus the
+opposite boundary commutation and the projection argument
+of H, \S2.3, apply to every pair of old and new generators,
+including pairs with different boosts. Restrict to the closed
+span generated from the vacuum. The translation representation
+is a subrepresentation of P's physical reflection space,
+by neighbourhood approximation in the positive half-plane.
+The unique vacuum and gap $\tau/\ell$ pass to the extension.
+So does the bounded-operator clustering estimate of H.
+
+For additivity consider two overlapping subintervals at time
+zero. Choose $N$ nonzero real bumps $u_j$ with disjoint supports
+in the overlap and set $Z=(Z_o(u_1),\ldots,Z_o(u_N))$.
+By Section~\ref{sec:planar-trace}, $Z$ is almost surely invertible.
+If $b,c$ are supported in the two respective intervals,
+\[
+       L_I(b,c)=
+       (Z_o(b)^*Z)\,(Z^*Z)^{-1}\,(Z^*Z_o(c)).
+\]
+Each matrix entry on the right before inversion is a
+bilocal on one of the intervals by cancellation of
+backtracking. The joint time-zero characters represent
+their ordinary abelian functional calculus. Indeed the
+same positive-time approximation as for a single
+character gives multiplication of any finite list.
+The joint spectral measure in any bounded word vector
+is absolutely continuous with respect to the time-zero
+law, since in its Euclidean pairing the two outside
+words are bounded. This extends to null events on the
+whole space by density. Thus the bounded character of
+either real component of the displayed product belongs
+to the join of the two local algebras, with arbitrary
+definition on singular matrices. No inverse moment is
+required.
+
+A chain of overlapping short intervals covers the
+segment. Split the weights by a smooth partition of unity
+and apply the identity successively to the union so far
+and the next interval. For an open cover of the assigned
+cone one may take all short intervals so small that their
+assigned closed cones lie in individual members, by the
+Lebesgue number on the compact segment. Conjugation by
+the common motion proves additivity. In any double cone
+the translates of its algebra generate the global one
+by this same subdivision, including for a fixed arbitrarily
+large boost. The translation analyticity proof of H,
+Theorem~2.2, now gives cyclicity of every double cone
+on the extended vacuum space. Separation follows from
+locality and cyclicity in a spacelike separated cone.
+
+The density word space embeds by its unchanged Gram form.
+It reduces the original segment operators since their heat
+sandwiches act by inserting the corresponding density letters
+and taking positive-time translates. It reduces the group as
+well, by the local rotation formula on the common smooth
+integrals of H, \S1.2. More explicitly the small rotations of
+the old words agree in both spaces. The generator on the old core
+is the restriction of the new one. Its closure on the old space
+is self-adjoint, so the two resolvents at $\pm i$ preserve that
+space. Hence the original net is recovered there.
+
+Complex conjugation of the scalar and links preserves the
+microscopic action and induces a unitary involution on the
+reflection space. It fixes the density sector pointwise.
+Choose nonzero real $b,c$ with disjoint supports in an
+arbitrarily short interval. By the joint column law,
+$X=\operatorname{Im} L_I(b,c)$ is nonzero almost surely,
+since it is a nonzero real polynomial in the two columns.
+Thus $\sin(uX)\Omega$ is a nonzero odd vector for some real
+$u$, and is orthogonal to the density sector.
+\end{proof}
+
+\paragraph{Deleting a point on the time slice.}
+For an open interval $I$ denote by $\mathcal C(I)$ the abelian
+von Neumann algebra generated by the characters of the two real
+components of \eqref{bilocal} at time zero with weights compactly
+supported in $I$. Write $\mathcal C_O(I)$ for the corresponding
+algebra generated by the density characters. We claim that
+for every $p\in I$,
+\begin{equation}\label{pointdelete}
+  \mathcal C(I)=\mathcal C(I\cap(-\infty,p))\vee
+                 \mathcal C(I\cap(p,\infty)).
+\end{equation}
+The same identity holds for $\mathcal C_O$. For the density
+one can simply remove an interval of length $\epsilon$ by a
+smooth cutoff at $p$. The discarded integral tends to zero
+in $L^2$ by the integrable squared logarithm of P, \S8,
+and the moment estimate of H for a unit cell. More explicitly,
+rescaling a smooth probability bump at $p$ to width $\epsilon$
+costs $O(1+|\log\epsilon|)$ in the Wick-square second norm
+by the paired and subtracted diagonal terms of H, Lemma 3.2.
+The cutoff error has the additional factor $\epsilon$.
+For the linear endpoint vectors the mixed-norm estimate
+at the start of this section gives convergence in fourth
+norm when the weights converge in $L^2$ on the interval.
+It remains to recover cross terms with one weight strictly
+on each side. The previous overlap argument cannot use
+a bump supported at the point.
+
+Set $p=0$ by translation, use the root there and fix
+a nonnegative smooth probability weight $h$ on $(1,2)$.
+Take $r_j=\epsilon^j$, $1\le j\le N$ and define the two
+$N$ by $N$ complex matrices $V_\pm$ by their columns
+\[
+     V_{\pm,j}=\left(\frac{\log(1/\epsilon)}{2\pi}\right)^{-1/2}
+            \int h(s)P_{0,\pm r_js}\phi(\pm r_j s)\,\dd s .
+\]
+Under the free row law these two matrices converge jointly
+in distribution to two copies of the same Gaussian matrix.
+Indeed the covariance in each real colour between columns
+$j,k$ tends to $\min(j,k)$ for either choice of signs.
+Factoring $\epsilon^{\min(j,k)}$ out of the distance in the
+logarithmic kernel gives the leading term. The remaining
+logarithm has bounded integral against the two fixed smooth
+weights, including for $j=k$. Different real colours are
+independent.
+
+This limit persists under the change of row law in
+Section~\ref{sec:planar-trace}. The covariance of each
+normalised column with a fixed smooth smear tends to zero,
+since the integral of the logarithmic kernel against that
+smear is bounded. The joint Gaussian limit is therefore
+independent of every fixed finite list of smears.
+Approximating the Radon--Nikodym density in $L^1$ by bounded
+continuous cylinders gives the assertion. The same argument
+works for any fixed number of columns. The limiting matrix
+has independent Gaussian increments in its column index,
+so it has full rank almost surely. In particular,
+\[
+  V_+-V_-\longrightarrow0\quad\text{in probability},\qquad
+  \lim_{\delta\downarrow0}\limsup_{\epsilon\downarrow0}
+       \Pr\{s_{\min}(V_-)<\delta\}=0 ,
+\]
+where $s_{\min}$ denotes the least singular value.
+
+For $b$ on the left and $c$ on the right the product
+\[
+ \left(Z_0(b)^* V_-\right)(V_-^* V_-)^{-1}
+                         \left(V_+^* Z_0(c)\right)
+\]
+uses only pairings on individual sides. Set it to zero
+on singular matrices. On $s_{\min}(V_-)\ge\delta$ its
+error from $L_I(b,c)$ is bounded by
+$\delta^{-1}|Z_0(b)|\,|Z_0(c)|\,\|V_+-V_-\|$.
+It converges in probability by the two estimates.
+Taking bounded characters and passing to the limit in
+the abelian functional calculus proves \eqref{pointdelete}.
+The same proof iterates over finitely many deleted points.
+
+Thus any operator in $\AAO(D_R)$ commuting with the row
+algebra on $I=(-R,R)$ commutes with the whole time-zero
+line algebra. Indeed we delete the two endpoints on any
+larger interval and use locality on the two exterior parts.
+The same conclusion holds for the density measurements in
+the density net.
+
+\paragraph{Maximal abelianness on the base.}
+For $I=(-R,R)$ we claim that the time-zero algebra on
+the base is maximal abelian in the line algebra on the
+diamond. On the cyclic sector this means
+\begin{equation}\label{eq:base-masa}
+       \AAO(D_R)\cap\mathcal C(I)'=\mathcal C(I).
+\end{equation}
+By \eqref{pointdelete} every projection in the relative
+commutant commutes with the line characters on the whole
+slice. H, Proposition~6.7, therefore represents it as a Gram
+indicator on some bounded interval. To reduce its support to the
+base we use scalar
+translations outside $[-R,R]$. The entropy estimate for
+these translations will also enter the proof of factoriality
+inside the base.
+
+Use a compact arc $K$ in the horizontal axis, a root $o$
+in the arc and a smooth complex vector $h$ compactly
+supported in its interior. On a microscopic slice change
+only the scalar sites, by
+\[
+       \phi(x)\longmapsto\phi(x)+P_{x,o}\,u h(x),
+                         \qquad u\in U(N).
+\]
+The links are fixed. The pullback is a unitary on the
+Lebesgue and Haar slice space. Average it over $u$ with
+normalised Haar measure and call the contraction $B_{b,h}$,
+where $b$ is the mesh. It is gauge invariant because
+a change of root frame multiplies $u$ by a common unitary.
+The average is unchanged on inversion by $u\mapsto-u$.
+Let $B_h$ be its compression by the reflection isometry
+of H on the two time faces, with the identity on the
+opposite face and, finally, compression to the cyclic
+sector.
+
+Put the arc $K$ inside a single cell, on its middle row.
+For the translation by $t u h$ the two relative entropies
+between the original and translated two-face probabilities
+are at most $C_h(t^2+t^4)$, uniformly in the mesh, the large
+period, and $u$. To prove this extend the unit-amplitude
+row change in the cell frames to a bulk profile $k_b$
+supported in the cell interior with
+\[
+            \|k_b\|_\infty+\|k_b\|_{H^1_b}\le C_h K_0 ,
+\]
+where $K_0$ is a local input bound with all fixed moments.
+Indeed the transported row profile has a uniform random
+$C^\alpha$ bound for $\alpha>1/2$ also before the limit,
+by the same dyadic chaining, stopping at the last mesh.
+At distance $v$ from the row average the profile with
+a smooth probability mollifier of width $v$, and use
+a spatial and temporal cutoff within the cell equal to
+one on the required trace. The two first differences
+of the extension are bounded by
+$C_h K_0(1+(v+b)^{\alpha-1})$ including the first step
+from the row, by subtracting the value at the centre.
+The square is integrable uniformly in $b$.
+
+Condition on the gauge data and translate by $t k_b$.
+After averaging over the scalar the odd terms vanish by
+sign symmetry. The kinetic and quadratic terms contribute
+$\tfrac12 t^2\langle k_b,K_{\!A,b} k_b\rangle$, with the
+actual $-q_b$ subtraction of P, Proposition~12.1. By P,
+(4.2)--(4.3), and the extension estimate their first
+absolute moment is bounded by $C_h t^2$. The even terms
+of the Wick interaction are $t^4$ times the quartic in
+$k_b$ and $t^2$ times Wick quadratics with coefficients
+bounded by $C|k_b|^2$. The latter have bounded first moments
+by P, \S8, and the marked estimate of \S10, after division
+by the local polynomial input bound.
+
+All lattice transformations here can be performed on
+the sampling space with the frame changes back to the
+original variables retained. In particular on the row
+undo the rotation of the root in $u$ before extending
+the shift. This does not affect the bounds, which are
+uniform over unitary matrices (the quadratic terms are
+finite sums of entries of $u,\bar u$ times fixed random
+coefficients). The pushforward to the two original faces
+changes only the first face by the stated translation.
+Relative entropy decreases on taking a marginal, by
+conditional Jensen. Applying the same argument with
+the opposite shift proves the assertion. One can choose
+the cell grid separately for each short arc. No change
+is made to the bare measure or to the operator on the
+original slice.
+
+Let $P$ be a projection in $\AAO(D_R)\cap\mathcal C(I)'$
+and choose a bounded interval $J$ supporting its Gram
+indicator as above. Evaluate it in a common
+transported frame on a larger interval containing
+$J$ and $K$. We claim that
+\[
+                  [P,B_h]=0
+       \quad\Longrightarrow\quad
+        P(\Phi+u h)=P(\Phi)
+             \quad\text{almost surely for Haar-almost every }u .
+\]
+A common change of root in the translation is absorbed
+in the Haar integral. Write $p$ for the joint two-face
+density and $q$ for its translate, choosing the sign so
+$q(X)=p(X+h_u)$, where $h_u$ denotes the original
+transported shift. The bare reflection vector of the
+vacuum is $\sqrt p$ by positivity and reflection.
+The following bound converts its square-root pairing
+to an ordinary expectation. For $0\le a\le1$ and $M>0$,
+\[
+ \int a\,p\le e^{M/2}\int a\sqrt{pq}+
+                         (C_h+1)/M .
+\]
+Indeed on $\log(p/q)\le M$ use the first term and
+elsewhere use Markov's inequality on the positive part.
+The negative part of the logarithm has $p$ integral
+at most one by $\log^+x\le x$.
+
+Approximate $P$ in the time-zero second norm by continuous
+$[0,1]$-valued functions $f$ of finitely many Gram data.
+Take for $a$ the sum
+\[
+        f(X)(1-f(X+h_u))+(1-f(X)) f(X+h_u).
+\]
+This is between zero and one. After Haar averaging,
+the square-root term is the sum of the two transition
+pairings between $f$ and $1-f$ through the averaged
+operator on the first face. These converge along the
+reflection isometry to the pairings with $B_h$. The
+ordinary term converges by the joint line law, since in
+the common transported frame translation adds deterministic
+smears of $u h$, and after averaging the new bounded
+function is invariant under the common unitary group.
+For fixed $M$ take the second-norm approximation to the
+projection. Convergence in probability on the translated
+side follows by the row measure equivalence and ordinary
+Gaussian translation, then integration over $u$. The
+transition pairings tend to zero under the commutation
+hypothesis, since $P(1-P)=0$. Sending $M$ to infinity
+forces the two indicators to agree. This argument uses
+only matrix elements of the compression. It does not
+use multiplicativity of compression.
+
+If the translated arc is strictly outside $[-R,R]$,
+the commutation hypothesis follows from H, \S2.2:
+put the spatial cutting point strictly between the arc
+and the cone. The entire slit acts on the opposite
+half, and the real boost margin in that argument follows
+from the assigned doubled cones. The projection onto the
+cyclic sector reduces the local algebra. Thus the shift
+test applies to all smooth changes strictly outside
+$[-R,R]$. Indeed for a fixed $h$ the statement for
+almost all $u$ extends to every $u$ by continuity in
+probability of Cameron--Martin translation in the
+equivalent measure class. Use a countable dense set
+of shifts and a smooth partition into short arcs.
+
+For the support conclusion choose $J$ in H, Proposition
+6.7, with $\overline{(-R,R)}$ in its interior and pull
+the indicator back to a larger Gaussian circle. It is
+already unchanged by shifts off $\overline J$. The
+exterior test gives invariance for shifts in
+$J\setminus[-R,R]$. Removing the endpoints of $J$ by
+the logarithmic cutoffs above gives every smooth shift
+on the circle supported off $[-R,R]$, by continuity.
+In white coordinates the orthogonal complement of these
+shift directions is the closed span of
+$D^{1/2}b$ with $b$ supported in $(-R,R)$, by the
+dilation and mollification argument in H, Proposition
+6.7. Independence of the other white coordinates
+therefore makes the indicator a function of these
+interior smears. Average this version over the common
+$U(N)$ action, which preserves the free row law. The
+Gram entries separate the resulting orbits. Returning
+to the equivalent interacting law gives $P\in\mathcal C(I)$.
+The projections generate the relative commutant.
+Conversely $\mathcal C(I)$ is abelian and belongs to
+$\AAO(D_R)$ by the overlap argument. This proves the
+equality, including the absence of an extra endpoint
+variable. It also gives $\mathcal C_O(I)\subset\mathcal C(I)$
+on the line space. Indeed the density characters are local
+in the diamond by subdivision and commute with all the
+pairings at time zero by the joint row calculus.
+
+\subsection{Factoriality of the planar line net}\label{sec:planar-factor}
+
+By \eqref{eq:base-masa} a central projection is an indicator
+of an event on the transported row. It suffices to prove that
+the event is invariant under smooth translations supported inside
+the base, since these span a dense subspace of the Cameron--Martin
+space by Section~\ref{sec:planar-trace}.
+
+The time derivative of a line also sees the variation of the
+links. We first compute the two contributions to the energy
+form. We then use the logarithmic fluctuations of the row to
+approximate a pure scalar variation by derivatives of line
+observables. This approximation costs energy, so we make it
+on a time average of the central projection. To remove the
+average we will need the Hilbert norm bound of
+Lemma~\ref{lem:planar-row}.
+
+\begin{proposition}\label{thm:planar-factor}
+In the planar Wilson net, for every nonempty bounded open
+interval $I$,
+\[
+    \AAO(D(I))\cap\AAO(D(I))'=\C 1 .
+\]
+\end{proposition}
+
+We work with the heat-kernel realisation of P at fixed rank
+$N\ge 2$ and $g>0$. We use the real scalar product on $\C^N$,
+and let $T_\alpha$ be an orthonormal basis of
+$\mathfrak{su}(N)$ for
+$(S,T)=-\tfrac12\operatorname{Re}\operatorname{tr}(ST)$,
+as in \src{2d/planar/su.tex}{P, extension to $\mathrm{SU}(N)$}. The group
+heat kernel has generator
+one half of the Laplacian.
+
+\paragraph{The energy of a line.}
+
+Take a bounded interval $I=(l,r)$ and transport the scalar to $l$ along the
+row. Write $X(f)$ for the resulting column smeared against $f$. Let $F$ be a
+smooth real function of a finite list of these columns, invariant under a
+simultaneous $U(N)$ rotation, with compact support in column space. The Gram
+entries determine the simultaneous unitary orbit, so $F$ is measurable in
+them. The spatial weights are smooth and compactly supported in $I$. Denote
+its scalar gradient by $h_F$, so $D_v F=\int (h_F(x),v(x))\,dx$ on additive
+variations. If the columns are $X(f_i)$ for real weights then $h_F=\sum_i
+f_i\nabla_i F$. For a second function $G$ we use the same list, enlarged if
+necessary. We set
+\begin{equation}\label{eq:yl-current}
+ j^\alpha_F(y)=\int_y^r(h_F(x),T_\alpha X(x))\,dx .
+\end{equation}
+Here the integral denotes a finite sum of column smears with truncated
+weights. The field $j_F$ vanishes on both sides of the support interval by
+invariance at the root. With real spatial pairings, write
+\begin{equation}\label{eq:yl-gamma}
+ \Gamma(F,G)=\langle h_F,h_G\rangle_{L^2(I)}
+      +g^2\sum_\alpha\langle j^\alpha_F,j^\alpha_G\rangle_{L^2(I)} .
+\end{equation}
+The second term arises because changing one horizontal link rotates all
+columns to its right in the transported frame. The formula is independent of
+the root by the vanishing of the total infinitesimal colour rotation and
+invariance of the Lie algebra metric.
+
+\begin{proposition}\label{prop:planar-energy}
+For the cylinders just defined $F\Omega$ belongs to $\dom H^{1/2}$ and
+\begin{equation}\label{eq:yl-form}
+ 2\langle H^{1/2}F\Omega,H^{1/2}G\Omega\rangle
+                =\mathbb E\,\Gamma(F,G).
+\end{equation}
+More precisely, for each fixed bounded measurable function $B$ of the row
+Gram data on a bounded interval, along $s=2^{-k}\downarrow0$,
+\begin{equation}\label{eq:yl-increment}
+ \frac1s\mathbb E\big[B_0(F_s-F_0)(G_s-G_0)\big]
+                       \longrightarrow \mathbb E[B\Gamma(F,G)] .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+
+We first take the continuum limit at fixed positive time separation. To
+compare the resulting energy with the microscopic one we shall also need the
+calculation at separation equal to the mesh.
+
+Choose the grid so the initial line is a unit grid line, and take the root at
+a grid vertex to the left, enlarging the interval for the transport if
+needed. For the displaced row transport the root back vertically. Write
+$U(x)$ for the initial transport, $V_s(x)$ for the downward vertical
+transport, and $R_s(x)$ for the holonomy based at the root which changes the
+path via the initial row to the path via the displaced row. Thus in the cell
+frames the difference of two columns is the sum of
+\begin{equation}\label{eq:yl-split}
+ \begin{aligned}
+ &\int f(x)U(x)(\phi_s-\phi_0)(x)\,dx,\\
+ &\int f(x)(R_s(x)-1)U(x)\phi_0(x)\,dx,\\
+ &\int f(x)(R_s(x)-1)U(x)(\phi_s-\phi_0)(x)\,dx,\\
+ &\int f(x) R_s(x) U(x)(V_s(x)-1)\phi_s(x)\,dx .
+ \end{aligned}
+\end{equation}
+We use a common orientation for all rectangles, so reversing the Lie algebra
+sign in the second line has no effect on \eqref{eq:yl-gamma}.
+
+We work first on a fixed torus. In the pure gauge law $(R_s-1)/\sqrt s$
+converges in distribution, jointly with the original gauge inputs, to
+$g\sum_\alpha T_\alpha W^\alpha(x)$, with independent real Brownian motions
+in the spatial variable starting at the root, independent of the original
+inputs. Here and below joint convergence with the inputs means that one may
+insert a fixed bounded measurable function of them. To see this use the axial
+tree of \src{2d/planar/gauge.tex}{P, \S2, small-loop estimate} with the
+initial side as base. Before conditioning on the cell holonomy the successive
+strip increments over disjoint spatial intervals are independent heat
+variables at times $g^2s$ times the lengths. Conjugations by the initial
+transports leave these laws unchanged.
+
+To check independence from the original variables we condition
+on the skeleton of a fixed dyadic refinement. In each bottom square of side
+$b$ the unused part contributes the heat density at time $g^2 b(b-s)$ divided
+by the heat density at time $g^2 b^2$ evaluated at the prescribed total
+holonomy, with the strip product removed in the numerator. For fixed $b$ this
+ratio is bounded and tends to one in probability by compactness and strict
+positivity. This remains true for the product over the finitely many squares
+meeting the interval. Interior gauge choices fixing the initial side do not
+change the based loops. This proves the assertion first against fixed
+refinement data and then by martingale approximation, using the orbit
+disintegration of P. Equivalently one may first test against the physical
+based dyadic holonomies and unit links. Tightness in the space of continuous
+paths and bounded moments of all fixed orders of the supremum follow from the
+free Brownian increment estimates and the bounded ratio at the unit scale.
+The limiting covariance follows by linearising group Brownian motion at the
+identity.
+
+Condition next on the gauge inputs and use the stabilised Gaussian of P
+before restoring the residual polynomial. Writing $C$ for the free bulk
+covariance, the vector in free white coordinates of the first line divided by
+$\sqrt s$ is
+\[
+ u_s=C^{1/2}\big(w\otimes(\delta_s-\delta_0)\big)/\sqrt s ,
+ \qquad w=U^* f
+\]
+when $f$ includes the fixed real colour vector being tested. Its squared norm
+tends to $\|w\|_2^2$ and it tends weakly to zero. Indeed at spatial frequency
+$k$ the squared-norm multiplier on the infinite time line is
+$(1-e^{-s\omega_k})/(s\omega_k)$ with $\omega_k=\sqrt{m^2+k^2}$. The periodic
+images have vanishing contribution by the symmetric second difference of
+their smooth sum. The multiplier is bounded uniformly, and testing a finite
+Fourier sum proves weak convergence. With $V$ the stabilised perturbation of
+the inverse covariance, the relative bulk covariance
+$(1+C^{1/2}VC^{1/2})^{-1}$ differs from the identity by a compact operator on
+bounded input sets by the operator norm convergence of
+\src{2d/planar/operators.tex}{P, \S6}. Hence the same limiting covariances
+hold in the stabilised Gaussian. In particular the first line gives an
+independent spatial white noise tested against the weights, since the
+pointwise orthogonal frame cancels in the covariance.
+
+For the second line divided by $\sqrt s$ one may replace the normalised strip
+path by a piecewise interpolation on a fixed spatial partition, then refine
+the partition. The error tends to zero in probability uniformly at small $s$
+by path tightness and the conditional covariance bound for an $L^2$ row
+weight. On a fixed partition this involves only finitely many scalar smears.
+The preceding Gaussian calculation, including their joint law, gives
+independence of the new scalar noise and the new strip noise from each other
+and from the old variables. More explicitly one may first realise the
+conditional Gaussian by the square root of the relative covariance acting on
+a common white space. Its conditional characteristic functions for the first
+line and any fixed list of old coordinates converge pointwise in the gauge
+inputs. Bounded convergence removes their error even against a varying
+bounded test of the strip path. The strip convergence then applies to the
+remaining fixed functions of the gauge inputs.
+
+For the third line use the uniform multiplier bound for $u_s$ and
+$\|R_s-1\|_\infty=O_{\mathbb P}(\sqrt s)$. For the fourth line one needs the
+size of short vertical segments. In the reference law
+\begin{equation}\label{eq:yl-vertical}
+       \sup_{x\in I}|V_s(x)-1|=O_{L^p}(s^{1-\epsilon})
+\end{equation}
+for each fixed $p$ and $1/64<\epsilon<1/4$. On the spatial grid of step $s$
+this follows from the dyadic link and endpoint gauge estimates of P, \S2. To
+pass to all $x$, compare consecutive dyadic approximations at steps $b,b/2$,
+$b\le s$. The two horizontal connectors have angles $O(K b^{1-1/64})$ since
+both heights lie on the grid. The loop of area at most $sb$ costs
+$C_p\sqrt{sb}\sqrt{1+|\log b|}$ in the $p$-th norm of the maximum by the loop
+tail and a union bound. Summing over $b$ proves
+\eqref{eq:yl-vertical}, also across finitely many unit seams.
+The last term of \eqref{eq:yl-split} divided by $\sqrt s$
+therefore tends to zero in probability.
+
+Since the joint limit permits bounded tests of the original
+variables, truncation in $L^1$ restores the full interacting
+density of P, \S\S7--8. On bounded sets of gauge inputs we
+use a common stabilisation as in H, Lemma~4.8, and then exhaust
+the input space. The local total variation comparison of
+Section~\ref{sec:planar-trace} is uniform over bounded tests
+in a fixed patch. It thus applies to both the varying
+increments and the limit with the new noises integrated out.
+We may take the short-time limit on a fixed large torus
+and then let its period grow.
+
+\medskip\noindent\emph{One microscopic step.}
+
+At spacing $a$ and spatial period $L$ we use the stationary ground process of
+the positive transfer in H, \S6. Its row probability is the squared positive
+eigenvector times product Lebesgue and Haar measure. On a step one keeps the
+vertical links in the joint integral, or, equivalently, sets them to one by
+rotating the second row. Write $\Delta$ for the difference second minus
+first. Denote by $Y_a(f)$ the scalar displacement tested with the initial
+transport, divided by $\sqrt a$,
+\[
+ Y_a(f)=a^{-1/2}\int f(x)U(x)(V_a(x)\phi_a(x)-\phi_0(x))\,dx .
+\]
+All spatial integrals at the cutoff use length weight $a$. The rotation of
+$Y_a(f)$ at the root is the same as for the initial columns. Jointly with the
+initial row and any fixed finite list of bounded continuous cylinder tests of
+rows at fixed times, the normalised differences converge in the following
+sense. For invariant scalar expressions, after sending $a\to0$ and
+$L\to\infty$, the additional noises can be taken independent of the original
+variables, and
+\begin{equation}\label{eq:yl-noises}
+ \begin{aligned}
+ Y_a(f)&\ \Longrightarrow\ \int f(x)\,dW_0(x),\\
+ a^{-1/2}\Delta F&\ \Longrightarrow\
+       \langle h_F,dW_0\rangle+
+                g\sum_\alpha\langle j_F^\alpha,dW^\alpha\rangle .
+ \end{aligned}
+\end{equation}
+Here $W_0$ has one independent real coordinate per real scalar component and
+the root of the second row is transported back as in \eqref{eq:yl-split}. The
+same formula holds at continuum separation $s$, replacing $a$ by $s$. If the
+displayed variables are used in moments, real inner products or invariant
+products are taken before dropping the root frame. The last pairing in
+\eqref{eq:yl-noises} follows first for step approximations of the Brownian
+path by exchanging a finite sum with the smears, then by the isometry for the
+Brownian integral, conditionally on the row.
+
+On the square take $s=a$ and define $E_{a,k}$ by $\cosh(a
+E_{a,k})=1+a^2(m^2+4a^{-2}\sin^2(ak/2))/2$. The multiplier of the free normal
+difference on the infinite time lattice is $2/(1+e^{a E_{a,k}})$ by the
+formula for $D$ in H, Lemma 4.8. It is bounded by one and converges to one on
+fixed modes. The finite-time image correction tends to zero uniformly by
+exponential decay at high spatial momentum and the symmetric second
+difference at low momentum. The white vectors are bounded and weakly null
+under the Fourier identifications of P. This also works for the sampled
+initial weights, which converge in $L^2$ by the path convergence. For
+example, if $Q_a$ is the difference of the relative covariance from the
+identity and $Q$ its compact limit, then
+\[
+    \|Q_a u_a\|\le\|Q_a-Q\|\,\|u_a\|+\|Q u_a\|\longrightarrow0
+\]
+on an almost surely converging subsequence of the bounded input comparison.
+This proves convergence in probability of the covariance corrections.
+
+The free strip calculation above is exact on the vertices, including when the
+strip is just one lattice layer thick. For the interacting change of law with
+the varying cutoff, use the fixed-input truncation, bulk smoothing of the
+Wick weight and approximation of the smoothed integral by finite sums as in
+H, Lemma~4.8. These approximate the density in first norm uniformly on fixed
+tori after removal of the common vacuum factor. The conditional
+characteristic functions include each of the fixed additional tests in the
+quadrature. To remove the smoothing, bound the tail of the residual
+exponential by the doubled-exponent estimate of P, \S8, and use second-norm
+convergence of the smoothed Wick integrals on the truncated part. The
+determinant and gauge truncations pass by P, \S\S7--8, and H, Lemma~4.8.
+
+For uniform integrability in \eqref{eq:yl-noises} we use a short subinterval
+in an open cell. The local resolvent estimate of
+\src{2d/planar/operators.tex}{P, \S6} bounds the variance of a linear test by
+a polynomial in the local input bounds times its squared $H^{-1}$ norm. The
+first difference test in \eqref{eq:yl-split}, normalised by $\sqrt s$, has
+bounded $H^{-1}$ norm by the free multiplier calculation itself. This use of
+the energy norm avoids losing a small negative power of $s$. For the strip
+term use the supremum of the normalised loop angles, and for the connector
+term use \eqref{eq:yl-vertical}. These bounds have all fixed reference
+moments. They apply to subintervals with a variable endpoint since the free
+multiplier estimate only involves the $L^2$ norm of the weight. Since the
+absolute differences are gauge invariant we may place the horizontal line in
+the middle of a unit cell for these moment estimates. The strip and
+short-segment bounds there follow from P, \S2 by splitting on the fixed
+dyadic grid of step $1/2$. An internal strip holonomy can also be conjugated
+to the lower boundary of the cell since only its angle is used.
+
+We apply the chessboard proof of H, Lemma~1.3 to the gauge-invariant absolute
+powers of these short transported differences. In that proof the only changed
+Gaussian factor is the moment of a linear test just bounded, estimated by its
+variance times the fixed Gaussian moment constant. The Gaussian product
+inequality of \src{2d/planar/operators.tex}{P, \S6} and the same determinant
+and large-field estimates apply. For the pure strip maxima the same reasoning
+uses the input moments alone. An arbitrary fixed interval is a finite sum of
+short intervals. Moving their roots to the initial common root costs only
+unitary factors and differences of connecting transports, the latter being
+bounded by the strip angles times the corresponding columns. H\"older
+therefore gives uniform moments of any fixed order. This proves the required
+bounds also for ordinary columns and for spatial primitives by integration in
+their endpoints. The argument applies on dyadic rectangular tori with
+arbitrarily long time period by reflecting first in one coordinate and then
+the other. Passing to infinite time at fixed mesh and circumference gives the
+same moment bounds for the ground chain. For bounded tests on a fixed time
+patch the excited trace estimate of H, \S6, compares ground and square
+expectations with $O(e^{-cL})$ error uniformly in the mesh, by domination of
+the patch kernel by the empty kernel. Truncation with the preceding moments
+gives the comparison also for the normalised differences. All limits below
+may consequently be taken along a common diagonal for the countably many
+tests used, first choosing large dyadic periods and then sufficiently small
+meshes. These comparisons apply to the local invariant products, without
+identifying any raw colour coordinate at infinity.
+
+The continuum assertion \eqref{eq:yl-increment} follows from
+\eqref{eq:yl-noises}, Taylor's formula and these moment bounds. For a bounded
+measurable $B$ in \eqref{eq:yl-increment} we approximate it in row second
+norm by bounded continuous cylinders and use the uniform fourth moments of
+the normalised differences. For \eqref{eq:yl-form} use the two-row identity
+\[
+       2(F\Omega,(1-e^{-sH})F\Omega)=\mathbb E|\Delta_s F|^2
+\]
+and spectral monotone convergence followed by polarisation. In particular the
+one-step energies converge to the continuum form on these tests. This last
+assertion needs the microscopic calculation in addition to the continuum
+formula.
+\end{proof}
+
+\paragraph{Bounded multipliers for the energy form.}
+
+To multiply a vector of finite energy by a row observable we will need a
+deterministic bound on its squared gradient. For $J=(c,e)\Subset I$ put
+\[
+       Z(y)=\int_c^y X(x)\,dx,\qquad
+       U_J=\int_c^e |Z(y)|^2\,dy .
+\]
+All pairings using the primitive are interpreted in the common frame. Take
+smooth Gram cylinders with weights compactly supported in $J$ and multiply by
+smooth cutoffs $\chi(U_J/M)$ equal to one up to $M$ and zero from $2M$
+onwards. Allow finite sums and products, including the cutoff itself. Denote
+this real algebra by $\mathcal D_J$. The functions are local by bounded
+approximation on the row. Equations \eqref{eq:yl-form},
+\eqref{eq:yl-increment} and \eqref{eq:yl-noises} hold for this class. Indeed
+in \eqref{eq:yl-split} the tests $1_{(c,y)}$ are allowed, and changing $y$ by
+$v$ costs $O(\sqrt{|v|})$ in each fixed moment by the same $L^2$ weight
+estimates, with $|v|+a$ on the lattice. Thus one may approximate the
+primitive integrals by finite sums also for normalised differences, by the
+product rule and H\"older. Use the bounded derivatives of the cutoff and the
+same moment estimates for the Taylor remainder.
+
+For each $F\in\mathcal D_J$ one has a deterministic bound
+\begin{equation}\label{eq:yl-cutoff}
+                      \Gamma(F,F)\le C_F .
+\end{equation}
+In fact a scalar variation $v$ of the primitive costs at most $|J|\|v\|_2$ in
+$L^2(J)$. A link variation $u$ in the Lie algebra gives the infinitesimal
+rotation $A(x)=\int_c^x u(y)\,dy$ acting on $X$. The primitive changes by
+\[
+            A(y)Z(y)-\int_c^y u(x)Z(x)\,dx ,
+\]
+of norm at most $C_J\|u\|_2\sqrt{U_J}$. Every column with a smooth compactly
+supported weight $f$ equals $-\int f'Z$. These observations give
+\eqref{eq:yl-cutoff} on the support of the cutoff and its derivatives.
+Constants can be added freely. In each use of localisation the spatial
+supports are contained in $\overline J$.
+
+\paragraph{Smoothing the central projection.}
+
+Let $P$ be a central projection of the planar line algebra of the diamond
+with base $I$. By \eqref{eq:base-masa}, $P$ is an indicator of the Gram data
+on $I$. For a real even smooth probability kernel $\psi$ supported in a
+sufficiently short interval about zero put
+\[
+      A=\int\psi(t)\alpha_t(P)\,dt,\qquad
+      w=A\Omega=\widehat\psi(H)P\Omega .
+\]
+For $F,B\in\mathcal D_J$, the operators $A$ and $[H,A]$ commute with both
+multipliers. Indeed there is a common time margin about the support of $\psi$
+by interval localisation. Differentiating the convolution differentiates its
+smooth kernel. In particular $A$ is self-adjoint, has bounded commutator with
+$H$, and preserves the energy form domain by interpolation. Write $\mathcal
+E(u,v)$ for the real part of the energy form and omit $\Omega$ on row
+vectors. We write $wF$ for $Fw$, even when $w$ does not belong to the space
+of row vectors. Then
+\begin{equation}\label{eq:yl-central}
+ \mathcal E(w,BF)+\mathcal E(Bw,F)-\mathcal E(wF,B)=0.
+\end{equation}
+Indeed, writing $\mathcal E_{\C}$ for the complex form,
+the difference of the last two form pairings is
+\[
+   \operatorname{Re}\big(\mathcal E_{\C}(AB,F)
+            -\mathcal E_{\C}(B,AF)\big)
+   =-\operatorname{Re}\langle B,[H,A]F\rangle
+   =-\operatorname{Re}\langle BF,Hw\rangle .
+\]
+We used the bounded form commutator, first on $\dom H$
+and then by form continuity, and commuted $[H,A]$ through $F$.
+
+To express \eqref{eq:yl-central} by row increments, let
+$\mathcal W$ be the real span of $T(t)p$ with $t>0$ dyadic
+and $p$ a bounded continuous Gram cylinder of compact spatial
+support. The vector $w$ belongs to its form closure. Indeed
+$(1+H)^{1/2}\widehat\psi(H)$ is bounded, so we may first
+approximate $P$ in row second norm. To approximate
+$\widehat\psi$ in the weighted uniform norm, cut it off at
+large energy, approximate the cut function divided by $e^{-E}$
+uniformly by real polynomials in $e^{-E}$ on $[0,\infty]$,
+and multiply back by $e^{-E}$.
+
+For $v\in\mathcal W$ let $v_a$ be the corresponding function on the
+stationary microscopic row, replacing heat operators by powers of the ground
+transition $K_a$ and cylinders by their row versions. The ground transition
+is obtained by conjugating the normalised transfer by its positive ground
+vector. It is a reversible Markov operator with spectrum in $[0,1]$. Use the
+forms
+\[
+       \mathcal E_a(v_a,u_a)=a^{-1}\langle v_a,(1-K_a)u_a\rangle
+                  =(2a)^{-1}\mathbb E[\Delta v_a\,\Delta u_a].
+\]
+For any fixed finite list of such vectors, also multiplied by bounded
+continuous row cylinders or the multipliers of $\mathcal D_J$, their inner
+products with a fixed heat time inserted, including time zero, converge to
+the physical pairings. This is the Euclidean word identity with past and
+future conditioned on the row, the compact time patch comparison and the
+convergence of the row smears. The primitive cutoffs pass by the finite-sum
+approximation above. In particular their spectral measures for $-a^{-1}\log
+K_a$ converge on $[0,\infty]$ by polynomial approximation in $e^{-E}$, with
+zero limiting mass at infinity. For $v_a$ itself the energies converge to
+$\mathcal E(v,v)$ by its positive heat margins. For $F_a\in\mathcal D_J$ the
+one-step energy converges to $\mathcal E(F,F)$ by \eqref{eq:yl-form} and
+\eqref{eq:yl-noises}.
+
+For $B\in\mathcal D_J$ we have
+\begin{equation}\label{eq:yl-product}
+ \limsup\mathcal E_a(B_a v_a,B_a v_a)
+       \le 2\|B\|_\infty^2\mathcal E(v,v)+C_B\|v\|^2 .
+\end{equation}
+Use a common supremum bound for the defining functions. Expanding the
+difference of the product leaves the term $\mathbb E[v_a(X_0)^2(\Delta
+B_a)^2/a]$, writing $X_0$ here for the entire initial microscopic row. In
+this term replace one factor $v_a(X_0)$ by $v_a(X_a)$, at a cost tending to
+zero by Cauchy--Schwarz, the bounded fourth moment of $\Delta B_a/\sqrt a$
+and the bounded energy of $v_a$. This step is for fixed $v$, for which the
+representatives are uniformly bounded. The two factors can now be realised as
+the past and future words at their respective distances from the two ends of
+the step by the Markov property. Formula \eqref{eq:yl-noises} therefore gives
+the limit $\langle v,\Gamma(B,B)v\rangle$, bounded by \eqref{eq:yl-cutoff}.
+One uses the bounded time-zero functional calculus for $\Gamma(B,B)$,
+approximating the primitive integrals on the row. Equivalently, the same
+upper bound follows by pairing the limiting past and future on the two sides
+of the positive multiplier. This proves \eqref{eq:yl-product}, with no
+dependence on the absolute coefficient sum of $v$ on the right.
+
+By spectral lower semicontinuity \eqref{eq:yl-product} also holds in the
+continuum. Moreover mixed forms such as $\mathcal E_a(B_a v_a,F_a)$ converge.
+Indeed on a compact energy range the multiplier $(1-e^{-aE})/a$ converges
+uniformly to $E$. In the tail use Cauchy--Schwarz, \eqref{eq:yl-product}, and
+the vanishing tail of the one-step energies of $F_a$, which follows by
+convergence of their total masses and the compact-energy calculation. The
+same argument applies with $B,F$ interchanged and to $BF$. The product bound
+now permits taking $v\to w$ in form norm after the microscopic limit.
+
+On the stationary chain reversibility gives the exact identity
+\begin{equation}\label{eq:yl-discrete}
+ \frac1a\mathbb E[\Delta v_a\, B_a(X_0)\,\Delta F_a]
+   =\mathcal E_a(v_a,B_a F_a)+\mathcal E_a(B_a v_a,F_a)
+                                     -\mathcal E_a(v_a F_a,B_a).
+\end{equation}
+In fact the expansion on the right replaces $B_a(X_0)$ by the average of its
+two endpoint values. By \eqref{eq:yl-central} the limit of these pairings is
+zero when we first take the lattice and volume limits at fixed $v$ and then
+let $v$ approach $w$ in form norm. In particular, this calculation only
+requires a bound on the energy after the time smoothing.
+
+\paragraph{Separating scalar and electric variations.}
+
+Restrict the measurements to $J$ and take the left end of $J$ as root.
+Identify $j_F$ with its Lie algebra vector. Denote by $\mathscr V_J$ the real
+Hilbert space of square integrable random pairs
+\[
+    (v,u)\in L^2(J;\mathbb C^N_{\mathbb R})\oplus L^2(J;\mathfrak g)
+\]
+which depend measurably on the transported row in $J$ and transform
+equivariantly under a common $U(N)$ rotation, by conjugation on the second
+component. We choose a Haar distributed common frame. The norm is the mean
+square norm of the displayed direct sum, followed by a square root.
+
+\begin{lemma}\label{lem:planar-directions}
+The scalar and electric derivatives satisfy
+\begin{equation}\label{eq:yl-dense}
+       \overline{\operatorname{span}}\{B(h_F,g j_F):
+                         B,F\in\mathcal D_J\}
+                         =\mathscr V_J .
+\end{equation}
+In particular, the closure contains all equivariant pairs $(k,0)$.
+\end{lemma}
+
+\begin{proof}
+
+A pair $(v,u)$ orthogonal to this span annihilates $(h_F,g j_F)$ pointwise
+almost surely for all $F$ in a countable determining family. Indeed the
+pairing is invariant, hence Gram measurable, and the $B$'s determine the Gram
+sigma field by sending the primitive cutoffs to infinity. Use the real and
+imaginary parts of all pairings from a countable dense rational test family,
+with smooth cutoffs tending to one on increasing balls in the column
+variables and in $U_J$. For any fixed sample the derivatives agree eventually
+with the uncut ones. With
+\[
+            A_u(x)=g\int_c^x u(y)\,dy,\qquad Y=v+A_u X ,
+\]
+the orthogonality now says
+\begin{equation}\label{eq:yl-gram}
+         Y(f)^* X(k)+X(f)^* Y(k)=0
+\end{equation}
+for all the indicated real tests. This follows by exchanging the primitive
+integral with the row smears in \eqref{eq:yl-current}, justified by
+integration by parts against $Z$. Almost surely $X\in H^{-\epsilon}_{\rm
+loc}$ for every $\epsilon>0$ by the equivalence of the transported row and
+free row laws proved above. Multiplication by $H^1$ functions is continuous
+there for small $\epsilon$. Thus \eqref{eq:yl-gram} holds for arbitrary
+smooth tests. Choose $N$ columns giving a complex basis, possible almost
+surely by the same measure equivalence. The unique complex matrix $M$ sending
+those columns to their variations is skew-Hermitian by \eqref{eq:yl-gram} on
+the basis. Applying \eqref{eq:yl-gram} with one basis column yields $Y=M X$
+as distributions. Hence
+\begin{equation}\label{eq:yl-verticality}
+                         v=(M-A_u)X .
+\end{equation}
+
+Since $v$ is square integrable, it remains to show that a
+nonzero matrix $M-A_u$ cannot turn the distribution $X$ into
+an $L^2$ function. The matrix itself depends on the row, so
+we need a single event on which we may test all continuous
+matrix weights. For a mollification $X_\delta$ in real colour
+coordinates we have, almost surely along dyadic scales,
+\begin{equation}\label{eq:yl-log}
+\frac{X_\delta X_\delta^{\mathsf T}}{\log(1/\delta)}\,dx
+                     \ \longrightarrow\ \frac1{2\pi}\,1_{2N}\,dx
+\end{equation}
+weakly on compact subintervals. Indeed, under the free row
+law the mean follows from the logarithmic kernel. By Wick's
+formula the variance of each unnormalised centred entry
+integrated against a bounded test is bounded uniformly by
+the integral of the squared logarithm times the squared
+supremum norm of the test. The normalised variances are
+summable over dyadic scales. A countable dense set of tests
+and the bound on the total trace give the weak limit on a
+common event. By Section~\ref{sec:planar-trace} this event
+also has full probability for the transported row.
+
+For any $H^1$ matrix $D$ on an interior interval the commutator $(D
+X)_\delta-D X_\delta$ tends to zero locally in $L^2$, simultaneously for all
+$D$ on the event $X\in H^{-\epsilon}_{\rm loc}$, $0<\epsilon<1/2$. To check
+this, localise smoothly and write $X=X^{(0)}+\partial_x X^{(1)}$ with
+$X^{(0)}$ smooth and $X^{(1)}\in H^{1-\epsilon}$ continuous. In the
+derivative term integrate by parts after subtracting $X^{(1)}(x)$ from
+$X^{(1)}(y)$. The $L^2$ cost is bounded by a constant times the modulus of
+continuity at scale $\delta$ times $\|D'\|_2$, using $\|D(\cdot-z)-D\|_2\le
+|z|\|D'\|_2$ for the differentiated kernel. The smooth part converges
+directly. Applying \eqref{eq:yl-log} with $D=M-A_u$ shows that an $L^2$
+product in \eqref{eq:yl-verticality} requires $D=0$ in the interior. Since
+$A_u(c)=0$, continuity gives $M=0$ and then $u=v=0$. This proves
+\eqref{eq:yl-dense}.
+\end{proof}
+
+\paragraph{The scalar variation in Hilbert norm.}
+The approximation of Lemma~\ref{lem:planar-directions} will be made while the
+time smoothing is fixed. To remove that smoothing we need a bound on the pure
+scalar variation which is independent of the energy of the vector it acts on.
+
+Use a root $o$ inside $J$, changing the common frame in \eqref{eq:yl-current}
+if necessary. Let $h$ be a smooth $\C^N$-valued profile supported on a short
+arc about $o$ with closure in $J$. Choose the arc short enough to fit in the
+interior of a single translated unit cell. Let $b$ be a real smooth bounded
+function with bounded first derivatives of a finite list of transported
+columns in $J$. Neither $h$ nor $b$ has to be invariant. Use the equivariant
+coefficient
+\begin{equation}\label{eq:yl-column}
+           k(X,x)=\int_{U(N)} b(VX)\,V^{-1}h(x)\,dV .
+\end{equation}
+In particular this is a finite sum of smooth spatial weights times bounded
+Lipschitz functions of the columns. Write $\mathcal Y_a(k)$ for the scalar
+contraction with $Y_a$ in \eqref{eq:yl-noises}, using the coefficients on the
+initial row in that root frame. By the equivariance of $k$ the contraction is
+invariant.
+
+\begin{lemma}\label{lem:planar-row}
+For any real square integrable function $v_a$ on the stationary ground row,
+\begin{equation}\label{eq:yl-pairing}
+ \left|\frac1{\sqrt a}\mathbb E[\Delta v_a\,\mathcal Y_a(k)]\right|
+                            \le C_{h,b}\|v_a\|_2 .
+\end{equation}
+The constant is uniform in the mesh and the large circumference.
+\end{lemma}
+
+\begin{proof}
+
+Let $\nu_a$ denote the stationary probability density against the original
+Haar and Lebesgue row measure and $V_{\rm sp}$ the spatial part of the action
+per unit time, including the potential and both counterterms. For fixed gauge
+links let $D_h$ shift the scalar by the inverse transport of $h$ from the
+root. On the raw variables the conditional mean of the scalar displacement
+tested against $h$ satisfies
+\begin{equation}\label{eq:yl-drift}
+  \frac{2}{\sqrt a}\mathbb E[\mathcal Y_a(h)\mid\text{initial row}]
+                 =D_h\log\nu_a + a D_h V_{\rm sp}.
+\end{equation}
+Here $\mathcal Y_a(h)$ has fixed colour coefficients before averaging.
+Explicitly, for the row scalar $X$ in the original site frames we pair
+$U(x)^*h(x)$ with the scalar displacement at each site, including its normal
+transport. Indeed there are two normal scalar bond terms at the row.
+Differentiating the log density of the full integral with the initial row
+fixed gives from each of them the conditional mean of the transported
+displacement divided by $a$ in the row metric. The two means coincide by time
+reflection. Equivalently differentiate the positive top eigenvector equation
+with the spatial action split equally between the two faces, and use that
+$\nu_a$ is the square of the eigenvector. The vertical Haar projection is
+retained in this calculation. No derivative of a spatial link enters
+\eqref{eq:yl-drift}.
+
+Taking the time period to infinity in the two-face entropy
+bound of Section~\ref{sec:planar-row} gives the same estimate
+for the ground row, by lower semicontinuity and the uniform
+local bounds on rectangular tori. Thus for $|u|\le1$, with
+$\nu_a^u$ the translated density and $\lambda_a$ the product
+reference,
+\[
+   \int(\sqrt{\nu_a^u}-\sqrt{\nu_a})^2\,\dd\lambda_a
+      \le D(\nu_a^u\,\dd\lambda_a\Vert\nu_a\,\dd\lambda_a)
+      \le C_h u^2 .
+\] Since translations at fixed links have unit Jacobian, this gives
+$\|D_h\log\nu_a\|_{L^2(\nu_a)}\le C_h$ by weak compactness, or by Fatou on
+the finite lattice.
+
+In $D_h V_{\rm sp}$ discrete summation by parts puts the covariant Laplacian
+on the transported $h$. In the common frame this is the ordinary difference
+Laplacian of a fixed smooth profile. Its contribution has bounded second
+norm. The crude bound $C_h(1+|\log a|)^{3/2}$ suffices for the remaining
+terms. The diagonal Gaussian estimate of P, (6.5), with the one-cell moment
+argument bounds the $p$-th norm of a site vector by $C_p\sqrt{1+|\log a|}$
+for each fixed $p$. Both mass subtractions are $O(1+|\log a|)$, and the
+length weights sum to a bounded number. Multiplication by $a$ makes this
+error vanish.
+
+Write $Y=\mathcal Y_a(k)$ and $Y^{\rm rev}$ for the same
+measurement starting from the other end of the step. If
+$v_0,v_1$ are the two values of $v_a$, reversibility gives
+\[
+   \E[(v_1-v_0)Y]=-2\E[v_0Y]+\E[v_0(Y+Y^{\rm rev})].
+\]
+For the first term, multiply \eqref{eq:yl-drift} by the
+bounded initial coefficients of $k$ and use the two
+estimates above. The result is bounded by
+$C_{h,b}\sqrt a\|v_a\|_2$.
+
+For the second term use equivariance in \eqref{eq:yl-column}
+to identify the two root frames by vertical transport. Then
+\[
+ Y+Y^{\rm rev}
+   =a^{-1/2}\int ( k(X_0,x)-R_a(x)^*k(X_a,x),
+                 U(x)(V_a(x)\phi_a(x)-\phi_0(x)))\,\dd x .
+\]
+Split the first entry at $k(X_a,x)$. The changes of its
+coefficients cost $O(\sqrt a)$ in fourth norm by
+\eqref{eq:yl-split}--\eqref{eq:yl-noises}, while the
+normalised displacements against the fixed profiles are
+bounded in fourth norm. For the term with $1-R_a^*$, use
+the free difference multiplier on each profile weighted
+by that matrix. The weight costs $O(\sqrt a)$ in supremum
+moments and the vertical connector carries the additional
+factor in \eqref{eq:yl-vertical}. The same Gaussian product
+bound as in the proof of Proposition~\ref{prop:planar-energy}
+therefore gives $\|Y+Y^{\rm rev}\|_2\le C_{h,b}\sqrt a$.
+Cauchy--Schwarz proves \eqref{eq:yl-pairing}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{thm:planar-factor}]
+Let $P$ be a central projection. We start with fixed $J,h,b$ as in
+\eqref{eq:yl-column}, and a sequence of time smoothings as in
+\eqref{eq:yl-central}, all supported within the time margin of $J$.
+
+For fixed $k$ the pairing on the left of \eqref{eq:yl-pairing}, before taking
+absolute values, has a limit along a common subsequence on a countably
+generated real span of heat vectors and row cylinders. It defines a
+functional $\mathcal L_k$ continuous in Hilbert norm on the closure of that
+span, by \eqref{eq:yl-pairing} and the convergence of scalar products. In
+fact on a smooth Gram cylinder $p$ its value is fixed by
+\eqref{eq:yl-noises},
+\begin{equation}\label{eq:yl-scalar}
+        \mathcal L_k(p)=\mathbb E\langle k,h_p\rangle
+                       =\mathbb E[b\,D_h p].
+\end{equation}
+The second equality follows by averaging in the common Haar frame and using invariance of $p$.
+
+Given $\epsilon>0$, use Lemma~\ref{lem:planar-directions} to choose a finite
+sum $\sum_i B_i(h_{F_i},g j_{F_i})$ within $\epsilon$ of $(k,0)$. At fixed
+approximation the limiting squared norm of
+\[
+       \mathcal Y_a(k)-\sum_i B_{i,a}(X_0)\Delta F_{i,a}/\sqrt a
+\]
+is exactly the squared error of that approximation, by the independent scalar
+and electric noises in \eqref{eq:yl-noises}. Consequently Cauchy--Schwarz and
+\eqref{eq:yl-discrete} give, for $v\in\mathcal W$ in the chosen span,
+\begin{equation}\label{eq:yl-approximate}
+ \begin{aligned}
+ &\left|\mathcal L_k(v)
+  -\sum_i\big(\mathcal E(v,B_iF_i)+\mathcal E(B_i v,F_i)
+                                      -\mathcal E(vF_i,B_i)\big)\right|
+ \\ &\hspace{4cm}\le \sqrt{2\mathcal E(v,v)}\,\epsilon .
+ \end{aligned}
+\end{equation}
+For fixed coefficients the product bound \eqref{eq:yl-product}
+allows us to take $v\to w$ in form norm. More explicitly, for
+a sequence $v_n\in\mathcal W$ converging to $w$ in that norm,
+the bound on $v_n-v_m$ makes $B_i v_n$ Cauchy in form norm.
+Its Hilbert space limit is $B_iw$ by boundedness. Closedness
+of the form identifies the two limits, and the same applies
+to $F_i v_n$. By \eqref{eq:yl-central}
+each term in the sum then vanishes, leaving
+\[
+    |\mathcal L_k(w)|\le \sqrt{2\mathcal E(w,w)}\,\epsilon .
+\]
+We first let $\epsilon\to0$ for each time smoothing. Only
+now do we let $w=A\Omega\to P\Omega$, using the Hilbert norm
+bound \eqref{eq:yl-pairing}. All these limits require just
+countably many approximants in the choice of subsequence.
+For real smooth invariant cylinders $p_j$ converging in
+row second norm to $P$, \eqref{eq:yl-scalar} therefore gives
+\begin{equation}\label{eq:yl-weak}
+                      \lim_j\mathbb E[b\,D_h p_j]=0 .
+\end{equation}
+Here the same functional acts on the time averages and on
+the row approximants. Indeed choose the countable span above
+to contain the approximants in $\mathcal W$ to every time
+average and also the $p_j$. On any finite linear combination
+the bound \eqref{eq:yl-pairing} passes to the limit in the
+continuum Hilbert norm by convergence of the Gram matrices.
+It thus annihilates null representatives and extends uniquely
+to the closure. There the sequence of time averages and the
+sequence of row approximants both converge to $P\Omega$.
+The support of $b$ determines the choice of $J$ before
+the time smoothing. For each $p_j$ the calculation of
+\eqref{eq:yl-scalar} uses the union of its supports and that
+of $k$, so the supports of the $p_j$ may approach the
+endpoints of $I$.
+
+Let $\pi$ be the transported row law on $I$ in the Haar root frame. The same
+entropy estimate, passed to the marginal by data processing and to the
+continuum by lower semicontinuity, gives a logarithmic derivative $S_h\in
+L^2(\pi)$ with
+\[
+               \int D_h f\,d\pi=\int f S_h\,d\pi .
+\]
+Indeed for a bounded smooth cylinder $f$ the entropy variational inequality
+applied to $\tau u f$ under translation by $u h$ gives, after division by
+$u^2$ and passage to zero,
+\[
+   \tau\int D_h f\,\dd\pi
+      \le C_h+\tfrac12\tau^2\left(\int f^2\,\dd\pi-
+                     \left(\int f\,\dd\pi\right)^2\right).
+\]
+Optimising over real $\tau$ gives continuity in $L^2(\pi)$. Applying the
+identity to $p_j b$ and passing to the limit in \eqref{eq:yl-weak} gives
+\begin{equation}\label{eq:yl-invariant}
+                    \int P D_h b\,d\pi=\int P b S_h\,d\pi .
+\end{equation}
+
+For $h\ne0$ choose a real linear smear $\ell$ with $\ell(h)=1$, put
+$t=\ell(X)$ and write $X=y+t h$, so $\ell(y)=0$. In addition to equivalence
+with the free row, we use that conditional densities along this direction
+have a positive essential lower bound on each compact $t$-interval for almost
+every $y$. To prove this, at the cutoff let $k_a$ be the bulk extension of
+the transported change used in proving \eqref{eq:base-masa}, and retain the
+gauge data fixing that extension. The log likelihood for the pushforward by
+$u k_a$ is a polynomial in $u$ of degree at most four. At each of five fixed
+interpolation points of $[-M,M]$ its first absolute moment is bounded
+uniformly, by the entropy estimate for the opposite shift and the fact that
+its exponential has mean one. Interpolation bounds the expected supremum of
+its absolute value on this interval by $C_{M,h}$. Denote the cutoff row law
+by $\pi_a$ and write $Z_a$ for the exponential of minus this supremum. For
+every $|u|\le M$ the shifted row law dominates the same subprobability, the
+row image of $Z_a$ times the original law. Its density $z_a$ relative to the
+row law satisfies $\int -\log z_a\,d\pi_a\le C_{M,h}$ by conditional Jensen.
+The extension depends only on the gauge data and the root choice, so its
+marginal action is exactly $X\mapsto X+u h$.
+
+Take a subsequential joint limit of the row law and this subprobability,
+using countably many column coordinates. The domination passes first for
+rational $u$ and then for all $u$ by continuity against bounded continuous
+tests. Denote the limiting subprobability by $\lambda$. Since
+$\lambda\le\pi$, equivalence follows from
+\[
+    \int \log\left(\frac{\dd\pi}{\dd\lambda}\right)\dd\pi
+      \le\liminf_a\int -\log z_a\,\dd\pi_a\le C_{M,h}
+\]
+by lower semicontinuity of relative entropy for finite measures. This
+reasoning may equally be applied on the expanding squares, whose limiting row
+law is the same. The finite translations are equivalent, either by the two
+entropy bounds or by equivalence with the free row law. Disintegrate over
+$y$. The conditional laws have Lebesgue densities $r_y(t)$ by the Gaussian
+class. The common subprobability has densities $s_{M,y}(t)>0$ almost
+everywhere relative to the same base marginal and Lebesgue measure. Thus
+$r_y(t-u)\ge s_{M,y}(t)$ for almost every $(y,t,u)$ with $|u|\le M$. For
+$|v|\le M/2$ we obtain for almost every $v$
+\[
+             r_y(v)\ge M^{-1}\int_{-M/2}^{M/2}s_{M,y}(t)\,dt>0 .
+\]
+Taking positive integer values of $M$ exhausts the line on a common full-measure set.
+
+Testing with products of functions of $t$ and cylinder functions of $y$ now
+gives in distributions
+\[
+             r_y'=-S_h r_y,\qquad (P r_y)'=-P S_h r_y .
+\]
+Both right sides are locally integrable almost surely. The absolutely
+continuous representatives have a locally positive denominator by the
+preceding bound, so the quotient has zero derivative. Hence $P$ is invariant
+under the short scalar translations.
+
+The Haar transported law is independent of the root.
+We may therefore use the preceding argument for a countable
+family of short profiles on $I$, taking the root inside each
+arc in turn. By partition of unity and the logarithmic cutoff
+of Section~\ref{sec:planar-trace} their linear span is dense
+in the row Cameron--Martin space. In the equivalent Gaussian
+law the event is consequently independent of every finite
+set of white coordinates. Hence $P=0$ or $1$, and
+\begin{equation}\label{eq:yl-centre}
+    Z(\AAO(D(I)))=\C 1 .
+\end{equation}
+\end{proof}
+
+\subsection{Closed Wilson polygons in the plane}\label{sec:planar-polygons}
+
+On a spatial line every closed polygon reduces by backtracking.
+To change direction we choose a colour frame on each incident
+edge near the vertex. As the supports shrink, the frames fluctuate
+but their relative rotation tends to the identity in the Euclidean law.
+
+Write $W_R(p)=\{(t,x)\, |\, x-p_1>|t-p_0|\}$ for the right
+wedge with vertex $p=(p_0,p_1)$ and $W_L(p)$ for the left wedge.
+We call a polygon based at $p$ admissible in this subsection if
+its edges are spacelike and the polygon lies in
+$W_R(p)\cup\{p\}$ or $W_L(p)\cup\{p\}$. The order of traversal
+and the base point are part of the data. We allow repeated visits
+to the base point.
+
+\begin{proposition}\label{thm:planar-polygons}
+Assume the hypotheses of Proposition~\ref{thm:planar-factor}.
+On a fixed Euclidean polygon the normalised traces of ordered
+products of straight frame comparisons converge to the Wilson
+trace in every finite $L^p$. On a Minkowski polygonal path with
+spacelike edges and prescribed endpoint frames the comparisons
+give a unitary matrix of local operators independent of intermediate
+frames. For an admissible closed polygon $C$ the normalised trace
+$W_p(C)$ is independent of the auxiliary frame at $p$, belongs to
+$\AAO(O)$ whenever $C\Subset O$, and satisfies
+$\|W_p(C)\|\le1$ and $W_p(C^{-1})=W_p(C)^*$. Every double cone
+contains a simple admissible polygon of positive area with
+non-scalar trace.
+\end{proposition}
+
+Even when two paths give different operators, their colour
+traces may agree. To distinguish the traces we shall use
+the electric term of \eqref{eq:yl-gamma} to construct a family
+of paths with linearly independent transport matrices.
+
+\paragraph{Straight comparisons.}
+A frame $a$ on a short interval consists of $N$ real bumps with
+invertible matrix $Z_a$ of transported columns almost surely.
+We may use any nonzero bumps with disjoint supports by
+Section~\ref{sec:planar-trace}. Write
+$Q_a=Z_a(Z_a^*Z_a)^{-1/2}$ in the Euclidean variables. For two
+frames on the same line, using a common root, set
+\begin{equation}\label{eq:straight-frame}
+    L(a,b)=(Z_a^*Z_a)^{-1/2}Z_a^*Z_b(Z_b^*Z_b)^{-1/2}.
+\end{equation}
+This is $Q_a^*Q_b$. Thus the entire expression is a bounded
+Borel function of a finite Gram matrix, with an arbitrary
+unitary value on the exceptional set. At time zero it defines a
+unitary in $M_N(\mathcal C(I))$ if $I$ contains the two frames.
+By the overlap argument the entries are localised in every
+double cone containing the spatial hull with a margin. We use
+covariance to define the comparisons on any spacelike line.
+The abelian calculus on a single line gives
+\begin{equation}\label{eq:straight-compose}
+    L(a,b)^*=L(b,a),\qquad L(a,b)L(b,c)=L(a,c).
+\end{equation}
+Only the comparisons enter the local algebra. We will use
+individual polar factors in calculations on the Euclidean
+probability space.
+
+At a vertex take the shrinking columns used in the proof of
+\eqref{pointdelete}, with the same order of scales on each ray.
+Thus the $j$th bump is a probability profile at distances between
+$\epsilon^j$ and $2\epsilon^j$, and we divide its column by
+$\sqrt{\log(1/\epsilon)/(2\pi)}$. On a spacelike ray we use
+proper distance. We first compare two Euclidean rays through
+their common vertex.
+
+\begin{lemma}\label{lem:planar-polar}
+The polar factors of the shrinking frames, rooted at the
+vertex, differ by a quantity tending to zero in every finite
+$L^p$. This also holds for the real orthogonal polar factors
+constructed with $2N$ columns in the real colour space.
+\end{lemma}
+\begin{proof}
+The Gaussian limit in the proof of \eqref{pointdelete}
+gives full rank in each square realisation on a single
+ray. It remains to match the columns across the two rays.
+
+For two rays consider the difference of the corresponding
+probability profiles at scale $r=\epsilon^j$. Its total mass is
+zero. In the free covariance the constant
+$(2\pi)^{-1}\log(1/r)$ therefore cancels, and the remaining
+logarithm has bounded double integral in scaled variables.
+This follows also for intersecting rays from the linear bound
+on the mass of a ball in those variables. The regular part of
+the conditional kernel is bounded by P, (6.5), with the local
+polynomial factor. The cell estimate of H, Lemma~1.3, applied
+to the absolute square of the transported difference, gives
+the corresponding second moment bound.
+
+For precision, work inside a translated cell and first transport
+to each point by two coordinate legs. Replacing this transport
+by the identity in that frame costs
+$O(Kr^{1/3+.99-1})$ in the $H^{-.99}$ norm of the error test,
+as in the proof of H, Lemma~3.2. Replacing the two legs by the
+straight path costs $O(r)$ in each fixed reference moment at
+each endpoint, by the strip estimate of
+\src{2d/planar/axes.tex}{P, Appendix C} on a triangle of area
+$O(r^2)$. In the squared test norm the kernel is bounded by
+$C|x-y|^{-.02}$. Integrating over the rescaled profiles and
+using H\"older on the two error weights gives an
+$O(r^{1-.01})$ bound on the norm in each fixed reference
+moment. The random test estimate of Section~\ref{sec:planar-trace} applies to
+both errors. This proves that the normalised columns on the
+two rays differ by $o(1)$ in probability. The polar map is
+continuous at full rank and its values are bounded, which
+proves the assertion.
+\end{proof}
+
+In the Euclidean plane, root the two frames of each edge $e$
+at its respective vertices. Then \eqref{eq:straight-frame}
+reads $Q_{\rm start}^*U_e Q_{\rm end}$, where $U_e$ transports
+from the terminal to the initial vertex. By
+Lemma~\ref{lem:planar-polar} the product of the adjacent polar
+factors at each turn tends to the identity. Telescoping the
+finite product of unitaries and using the ordinary numerical
+trace at the last vertex gives
+\begin{equation}\label{eq:poly-euclidean}
+    \frac1N\operatorname{Tr}\prod_{e\in C}L(a_e,b_e)
+       \longrightarrow \frac1N\operatorname{Tr}\prod_{e\in C} U_e
+\end{equation}
+in path order, with $a_e,b_e$ the two shrinking frames.
+This proves the first assertion of
+Proposition~\ref{thm:planar-polygons}. For a polygon strictly
+between two Euclidean time faces this also gives weak
+convergence of the bounded insertions on the physical
+reflection space. Indeed we can first pair with bounded
+outside words, and the transfer kernel between the faces is
+dominated by the empty kernel since the numerical traces have
+modulus at most one. The faces must contain the full time
+extent of the contour between them.
+
+\paragraph{A change of spacelike direction.}
+For two frames $a,b$ on spacelike rays from $p$, strictly
+away from $p$, take shrinking frames $a_n,b_n$ on the two
+rays as above, with a common $\epsilon_n\downarrow0$.
+We claim that the following limit exists in the strong-star
+topology
+\begin{equation}\label{eq:poly-turn}
+    U_p(a,b)=\lim_n L(a,a_n)L(b_n,b).
+\end{equation}
+We use strong-star convergence on the matrix algebra acting
+on the direct sum of $N$ copies of the vacuum space.
+
+\begin{proof}[Proof of \eqref{eq:poly-turn}]
+Suppose first that the rays are on opposite sides of $p$.
+Write $D_a(n,m)=L(a_n,a_m)$, and similarly for $b$. When the
+rays form one straight line, each entry of
+$D_a(n,m)-D_b(n,m)$ tends to zero on the vacuum as $n,m$
+tend to infinity. Indeed we may use the common Euclidean row
+and compare the two polar factors at each scale separately
+by Lemma~\ref{lem:planar-polar}. No restriction on the ratio
+of the two scales enters here.
+
+To turn one ray, let $D$ be an entry of the shrinking
+comparison on a horizontal ray, $v=D\Omega$, and let $K_p$
+generate boosts about $p$, with sign chosen so that a small
+positive Euclidean angle moves the ray into positive time.
+For small $\theta>0$ the local rotation identity of H,
+\S1.2, gives
+\begin{equation}\label{eq:poly-rot}
+    \langle v,e^{-\theta K_p}v\rangle=\E[\overline D D_\theta],
+\end{equation}
+where $D_\theta$ denotes the rotated Euclidean function.
+Indeed at each fixed pair of scales we can first give the
+word a positive time margin and then decrease it to zero.
+The rotated vectors converge by the row continuity and
+reflection bound, so closedness gives the identity at the
+initial plane. For a bounded Borel function of the Gram
+matrix use bounded continuous approximation in the row law
+and rotation invariance of the Euclidean norm. This argument
+also gives the mixed pairing with any bounded row function
+in the first slot.
+
+Use \eqref{eq:poly-rot} at $\theta$ and $2\theta$.
+Lemma~\ref{lem:planar-polar} bounds the change of $D$ at
+either angle by the sum of the changes of its polar factors.
+Consequently
+\[
+    \|(e^{-\theta K_p}-1)v\|^2
+      =\langle v,(e^{-2\theta K_p}-2e^{-\theta K_p}+1)v\rangle
+      \longrightarrow0 .
+\]
+The ratio $|e^{isx}-1|/|e^{-\theta x}-1|$ has a bounded
+continuous extension at zero and is bounded on the whole
+line, uniformly for $s$ in compact sets. The spectral theorem
+therefore gives the same convergence for real boosts.
+After a common motion and the comparison on the straight
+line we obtain
+\begin{equation}\label{eq:poly-cauchy}
+    \|(D_a(n,m)-D_b(n,m))_{ij}\Omega\|\longrightarrow0 ,
+\end{equation}
+also for the adjoints.
+
+Subtracting the $m$th approximant of \eqref{eq:poly-turn}
+from the $n$th gives
+\[
+    L(a,a_n)\big(D_b(n,m)-D_a(n,m)\big)L(b_m,b).
+\]
+All the entries are in a common abelian algebra. Within
+each ray this follows from the row calculus, and between
+rays it follows from locality in opposite wedges. We can
+therefore put the difference next to the vacuum in the norm
+estimate. Equation~\eqref{eq:poly-cauchy} proves the Cauchy
+property on the vacuum for the entries and their adjoints.
+They are uniformly bounded in a single containing cone,
+whose commutant has cyclic vacuum. This proves strong-star
+convergence and unitarity of the limit. Interleaving two
+choices of scales and profiles proves independence of the
+matched prescription, since the comparison at each scale
+uses the same profiles on the two rays.
+
+If both rays are on the same side, choose a third frame $c$
+on an opposite ray. Both factors in $U_p(a,c)U_p(c,b)$
+exist by the preceding argument. At common cutoff the two
+comparisons involving $c$ cancel by \eqref{eq:straight-compose}.
+The product is exactly the approximant in \eqref{eq:poly-turn}.
+This gives the limit independently of $c$ even when the two
+original rays have timelike separated points.
+\end{proof}
+
+Using common shrinking frames at a vertex gives
+\begin{equation}\label{eq:poly-compose}
+    U_p(a,b)U_p(b,c)=U_p(a,c),\qquad U_p(a,b)^*=U_p(b,a).
+\end{equation}
+For two rays on a single straight line the comparison equals
+$L(a,b)$, by the column comparison for \eqref{pointdelete} and the
+abelian calculus. For coinciding rays one can just use
+identical shrinking frames.
+
+\paragraph{Continuation at one turn.}
+For a direct comparison of the two prescriptions, fix a
+horizontal left ray and boost the right ray about $p$. For
+each matrix entry the vacuum expectation of
+\[
+      L(a,a_n)\alpha_{\Lambda_p(s)}(L(b_n,b))
+\]
+continues to a common strip $0<\operatorname{Im}s<\theta_0$.
+Indeed the norm of each right entry on the vacuum after
+application of $e^{-\theta_0 K_p}$ is bounded by one by
+\eqref{eq:poly-rot} at $2\theta_0$. Spectral interpolation
+gives a uniform bound on the strip. At $s=i\theta$ the
+mixed pairing in \eqref{eq:poly-rot} and the cancellation of
+the two polar factors give in the limit the Euclidean
+transport bent at $p$, between the fixed endpoint frames.
+Normal families and the identity theorem give the interior
+limit. Its distributional boundary values are the vacuum
+entries of \eqref{eq:poly-turn}. To see this, test in the
+real variable against a smooth compactly supported function.
+Moving the test to height $\eta$ costs at most a constant
+times $\eta$ times the first norm of its derivative by the
+Cauchy--Riemann equations. At height zero use bounded
+convergence. This proves the continuation assertion for a
+single turn.
+
+\paragraph{Ordered products and the trace.}
+Choose one auxiliary frame strictly inside each edge and
+use \eqref{eq:poly-turn} between consecutive frames. At an
+open end compare the prescribed frame with the first or last
+edge at the corresponding endpoint. Multiplication in order
+gives a unitary matrix. Replacing an interior frame by another
+on its edge inserts a straight comparison and its inverse
+next to one another by \eqref{eq:poly-compose}. Equivalently
+the path matrix is the strong-star limit of the product of
+straight edge comparisons with the fixed endpoint comparisons
+attached. The construction composes at a common end frame,
+removes retracings and reverses by adjunction. It is covariant
+by the use of proper distances. All factors can be placed in
+any double cone containing the path and the prescribed frames
+with a margin, by convexity and the freedom to shorten the
+auxiliary rays.
+
+For a closed path $C$ in $W_R(p)\cup\{p\}$ choose the same
+frame $a$ on a short left ray from $p$ at the beginning and
+the end, and denote the resulting matrix by $U_a(C)$. Put
+\begin{equation}\label{eq:poly-trace}
+     W_p(C)=\frac1N\sum_{i=1}^N U_a(C)_{ii}.
+\end{equation}
+The colour trace of an operator matrix need not be cyclic,
+so independence of $a$ requires a further argument. At
+finite cutoff write the matrix as $A_n B_n A_n^*$ with
+$A_n=L(a,a_n)$ on the left ray. Here $B_n$ is the ordered
+product of the straight comparisons between the shrinking
+frames on the edges. If the path returns to $p$ several
+times, use the same $A_n$ at each visit, cancelling the
+adjacent inverse matrices. All entries of $B_n$ belong to
+the right wedge algebra. They commute with the entries of
+$A_n$, which also commute among themselves. Consequently
+\[
+   \sum_{i,j,k}(A_n)_{ij}(B_n)_{jk}(A_n)_{ik}^*
+         =\sum_j(B_n)_{jj}.
+\]
+It follows that \eqref{eq:poly-trace} is the strong-star
+limit of the ordered normalised traces of the edge
+comparisons alone. In particular it is independent of the
+left frame, has norm at most one and belongs to every
+containing double cone algebra with a positive margin. For
+a path in $W_L(p)\cup\{p\}$ use a right frame. This proves
+the second assertion of Proposition~\ref{thm:planar-polygons}.
+
+For two spacelike graphs between common endpoints we shall
+use the traces based at both ends, keeping their orders
+separate. The continuation argument applies to one turn.
+Simultaneous continuation at several turns and paths with
+timelike edges require further estimates.
+
+\paragraph{Charge conjugation and the doublet.}
+Let $\mathcal R(O)$ denote the subnet generated by the
+density and the real parts of the pairings with real weights
+in all spacelike directions, using bounded spectral functions.
+Write $\mathsf C$ for charge conjugation. It sends each
+entry of a straight comparison to its complex conjugate
+in the abelian calculus of that line, and preserves product
+order. We claim that
+\begin{equation}\label{eq:poly-even}
+    \tfrac12\big(W_p(C)+\mathsf C W_p(C)\mathsf C^{-1}\big)
+                            \in\mathcal R(O).
+\end{equation}
+For the doublet the trace itself belongs to $\mathcal R(O)$
+and is a custodial singlet.
+
+\begin{proof}
+Use $2N$ real columns to construct the orthogonal polar
+frame $Q_{\rm r}$, taking the first $N$ columns for the
+complex polar frame $Q_{\rm c}$. Real comparisons belong to
+$\mathcal R(O)$ by \eqref{eq:straight-frame} with real Gram
+matrices. The overlap argument uses $2N$ real basis columns
+in this case, of full rank by the transported Gaussian class.
+The proof of \eqref{eq:poly-turn} applies to these
+comparisons by Lemma~\ref{lem:planar-polar}.
+
+Let $\iota$ be the real matrix representation of a complex
+matrix on $\R^{2N}$. In a single row calculus
+\[
+      D_a=Q_{{\rm r},a}^{\,t}\iota(Q_{{\rm c},a})
+\]
+is invariant under common $U(N)$, hence is a bounded Gram
+function. Writing $L_{\rm r}$ for a real comparison, we have
+\begin{equation}\label{eq:poly-change}
+      \iota(L(a,b))=D_a^t L_{\rm r}(a,b)D_b .
+\end{equation}
+On opposite rays the differences $D_{a_n}-D_{b_n}$ tend
+strongly to zero, also for the adjoints. Indeed compare the
+two polar factors separately in the Euclidean law by
+Lemma~\ref{lem:planar-polar}, and use \eqref{eq:poly-rot}
+on each entry of $D$ to pass to real rapidity. Thus the
+intervening matrices $D_{a_n}D_{b_n}^t$ cancel in the
+limit in \eqref{eq:poly-turn}, since all entries in that
+comparison commute on opposite rays. On the same side
+factor through an opposite ray as before. This proves the
+change of frame at every turn, so the matrices $D$ at
+intermediate frames telescope. At the base $D_a$ commutes
+with every entry of the path matrix in the real construction,
+by the left-frame argument of \eqref{eq:poly-trace}.
+
+A fixed complex unitary change of basis takes each
+$\iota(L)$ to the direct sum of $L$ and its entrywise
+conjugate. This is used on individual straight comparisons
+before multiplication. The same change of basis therefore
+takes the ordered product to the direct sum of the two
+ordered products. Taking normalised traces proves
+\eqref{eq:poly-even}, with its left side equal to the
+normalised trace of the real construction.
+
+For $N=2$ identify each column with a quaternion. To
+implement the right unit quaternions, temporarily adjoin all
+four real components of the quaternion pairings
+$\overline{v_f}v_h$ in the common transported frame, where
+$v_f=Z_o(f)$. Besides the ordinary complex pairing these
+give the complex determinant of two columns, up to a fixed
+choice of signs and coordinates. We give details of the
+representation used for this comparison. The determinant
+is invariant under the left gauge action and obeys the
+same fourth-to-second moment estimate as \eqref{bilocal}.
+Thus its bounded characters have the same local bulk
+approximations and rotation continuity as in Section~\ref{sec:planar-trace}.
+The two-cut construction in Section~\ref{sec:planar-row} applies to these
+characters, with vacuum cyclicity obtained by subdivision.
+Indeed normalise a nonzero column on an overlap to a unit
+quaternion $v$. For columns $u,w$ on the two sides,
+$\overline u w=(\overline u v)(\overline v w)$ in the row
+calculus. Vanishing of the chosen column has probability
+zero by row equivalence. This proves the overlap assertion
+and hence cyclicity and separation as in the proof of
+Proposition~\ref{enlarge}. The original line sector reduces
+the original generators by their common reflected products
+and covariance. Restriction to it is faithful on each local
+algebra of the original generators, since an operator in its
+kernel annihilates the separating vacuum.
+
+The right action preserves the Euclidean measure, commutes
+with parallel transport and spacetime motions, and fixes
+the real comparisons. More explicitly, for a right rotation
+$q$ let $Q_a^q$ be the complex polar factor after rotation
+of the columns. Then $D_a^q=Q_a^*Q_a^q$ is a bounded
+left-$SU(2)$ invariant row function in the enlarged net.
+The quaternion pairings determine such functions since a
+single nonzero column fixes a left frame after normalisation.
+The rotated comparison equals $(D_a^q)^* L(a,b)D_b^q$.
+The proof following \eqref{eq:poly-change} applies with
+these unitaries, using the full-rank Gaussian limit also
+for the rotated columns. Hence the based trace is fixed
+by every right rotation. Charge conjugation on the complex
+lines is one such action up to a left gauge rotation.
+Indeed with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+one has $J\overline U J^{-1}=U$ for $U\in SU(2)$, and
+$v\mapsto J\bar v$ is a right quaternion rotation. Thus
+\eqref{eq:poly-even} gives membership of the trace itself
+in $\mathcal R(O)$ on the original line sector.
+\end{proof}
+
+\paragraph{Distinguishing two paths.}
+We now use the mixed energy form to detect a change in a
+horizontal path when we move a portion of it in time. Take
+four disjoint short intervals $J_1,\ldots,J_4$ in this order
+on a horizontal segment, with nonzero real smooth bumps
+$f_i$ supported in them. Put $v_i=X(f_i)$. Let $F$ be the
+real pairing of $v_1,v_4$ and $B$ the real pairing of $v_2,v_3$,
+each multiplied by smooth cutoffs of the two squared norms,
+equal to one on a ball about zero and zero outside a larger
+ball.
+
+\begin{lemma}\label{lem:poly-signal}
+For arbitrarily small positive $t$ one has
+$[\alpha_t(F),B]\ne0$.
+\end{lemma}
+\begin{proof}
+We first show that $\Gamma(F,B)$ is nonzero in $L^2$.
+The scalar gradients have disjoint supports, while
+$j_F^\alpha$ is constant between $J_1$ and $J_4$. On the
+event where both cutoffs equal one in a neighbourhood of
+the given columns, this constant is $(v_1,T_\alpha v_4)$.
+Writing $u_i=X(x f_i)$, we obtain from
+\eqref{eq:yl-current} and \eqref{eq:yl-gamma}
+\begin{equation}\label{eq:poly-signal}
+    g^{-2}\Gamma(F,B)=\sum_\alpha (v_1,T_\alpha v_4)
+        \big((v_3,T_\alpha u_2)+(v_2,T_\alpha u_3)\big).
+\end{equation}
+Indeed integrating the step in \eqref{eq:yl-current} over
+its lower endpoint gives the weight $x$ up to a constant,
+which drops out by invariance under common colour rotations.
+Take small $v_1,v_4$ with $(v_1,T_\alpha v_4)\ne0$ for some
+$\alpha$, and set $v_2=v_1$, $v_3=u_2=0$, $u_3=v_4$. The
+right hand side is strictly positive. The six weights
+$f_1,\ldots,f_4,x f_2,x f_3$ are linearly independent, so
+the transported row law gives positive probability to a
+neighbourhood of this choice. Square integrability follows
+from the row moment bounds. In particular we have kept
+the support of each cutoff on its own two end intervals.
+
+For any real smooth invariant test cylinder $D$ of compact
+column support, differentiation at zero gives
+\begin{align}
+ \left.\frac{d}{dt}\langle D\Omega,[\alpha_t(F),B]\Omega\rangle
+                   \right|_{t=0}
+   &=i\big(\mathcal E(D,FB)-\mathcal E(FD,B)-\mathcal E(BD,F)\big)
+      \notag\\
+   &=-i\,\E[D\,\Gamma(F,B)] .\label{eq:poly-variation}
+\end{align}
+For the first product write the matrix element as
+$\langle e^{-itH}D\Omega,F e^{-itH}B\Omega\rangle$.
+The term containing two differences is $o(t)$ since
+$\|(e^{-itH}-1)v\|=o(\sqrt{|t|})$ on the form domain by
+spectral dominated convergence. The other terms differentiate
+as form pairings. For the last equality use \eqref{eq:yl-form}
+and the product rule. When the factors depend on different
+sublists we can first cut off all the columns together and
+then increase the cutoff. The row moment bounds give
+convergence of both derivatives in \eqref{eq:yl-gamma} in
+second norm, so closedness gives the same formula for the
+products. Finally $\Gamma(F,B)$ is Gram measurable by
+invariance under the common $U(N)$ action. Real smooth
+invariant cylinders are total in the real Gram space, so
+\eqref{eq:poly-variation} is nonzero for some $D$.
+\end{proof}
+
+\begin{proof}[Proof of the last assertion of Proposition~\ref{thm:planar-polygons}]
+Choose frames $l,r$ inside $J_1,J_4$ with first columns
+$v_1,v_4$, completing each with independent bumps. The
+pairing used in $F$ is recovered from the first diagonal
+entry of
+\[
+        (Z_l^*Z_l)^{1/2} L(l,r)(Z_r^*Z_r)^{1/2}.
+\]
+For small $|t|$ the translated end matrices and the norm
+cutoffs commute with $B$ by locality, in the sense of
+their spectral projections. If all entries of
+$\alpha_t(L(l,r))$ commuted with $B$, the same would hold
+for their adjoints, since $B$ is self-adjoint. Joint row
+calculus would then give $[\alpha_t(F),B]=0$.
+Lemma~\ref{lem:poly-signal} therefore supplies arbitrarily
+small positive $t$ for which the translated matrix fails to
+commute with $1_N\otimes B$.
+
+Take two points $p,q$ on the horizontal line strictly to the
+left and right of the four intervals, and frames $a,b$ on
+short horizontal continuations beyond $p,q$, respectively.
+All choices can be made in the prescribed double cone.
+Replace part of the path from $p$ to $q$ by a horizontal
+segment at height $t$, with an incline at either end. In a
+small neighbourhood of the left end join $(0,x_1)$ to
+$(t,x_2)$, and on the right join $(t,x_3)$ to $(0,x_4)$,
+where $x_1<x_2<x_3<x_4$ and $t$ is smaller than both
+incline widths. Choose the end neighbourhoods to contain
+the frames and their short translates and to be spacelike
+to the two middle supports. By \eqref{eq:poly-compose}
+the path matrix is
+\begin{equation}\label{eq:poly-lift}
+    L(a,l)\,S_l(t)\,\alpha_t(L(l,r))\,S_r(t)^*\,L(r,b).
+\end{equation}
+Here $S_l(t)$ compares $l$ to its translate using the two
+turns of the left incline, and $S_r(t)^*$ gives the return
+to the right frame. A frame placed on an extension of a
+straight piece gives the same formula by cancellation.
+The two incline matrices commute with $1_N\otimes B$
+by locality, and the two horizontal end comparisons do so
+by the time-zero calculus. All are unitary. Thus the
+commutator with \eqref{eq:poly-lift} is nonzero at the
+times just found.
+
+Place $m>N^2$ copies of this construction in disjoint
+subintervals between $p$ and $q$, using the same frames
+$a,b$. Denote the middle measurements by $B_j$. Take
+the positive heights sufficiently small that each displaced
+piece is spacelike to the middle measurements in the other
+subintervals. For the $i$th path include the first $i$
+raised portions and leave the rest horizontal. The resulting
+matrices satisfy
+\begin{equation}\label{eq:poly-independent}
+    [U_i,1_N\otimes B_j]=0\quad(i<j),\qquad
+    [U_i,1_N\otimes B_i]\ne0 .
+\end{equation}
+Only the raised middle comparison at $i$ contributes to
+the second commutator, with unitaries on both sides. In a
+linear dependence commute with the middle measurement
+of the largest index having nonzero coefficient. By
+\eqref{eq:poly-independent} this is impossible.
+
+These graphs are ordered but may share whole edges. To
+separate them we need continuity of the path matrix. On a
+fixed partition into nonzero spacelike edges it varies
+strongly-star under small changes of the vertices with
+bounded rapidities. Indeed at fixed frame scales this follows
+from strong continuity of the spacetime representation,
+using frames carried at fixed small proper distances from
+each vertex. On an intervening straight segment whose
+length varies, the comparison is continuous by the row
+smear bounds, almost sure invertibility at the limiting
+placement, and boundedness of the polar comparison. Strong
+convergence on all vectors follows from convergence on the
+vacuum and cyclicity of the commutant of a containing cone.
+For the shrinking frames \eqref{eq:poly-cauchy} is uniform
+on compact rapidity sets by the spectral ratio estimate,
+and common translations leave the vacuum norms unchanged.
+The Cauchy argument in opposite wedges is therefore uniform
+on each fixed vector, using one common containing cone.
+Factoring through an opposite ray covers the other turns.
+This also proves continuity at a straight continuation.
+
+Write the ordered graphs as $t=f_i(x)$ on the common
+spatial interval. Subdivide at all breakpoints and the
+midpoint. Add $i\epsilon h(x)$ to $f_i(x)$, where the
+integer $i$ is the path index and $h$ is a triangular
+function vanishing at the ends and positive in the interior.
+For sufficiently small positive $\epsilon$ the slopes still
+have modulus less than one, the graphs stay in the prescribed
+cone and are strictly ordered in the interior. Linear
+independence persists, since finitely many vector functionals
+give a nonsingular evaluation matrix on the original span
+whose determinant varies continuously. Use $U_i$ for the
+perturbed matrices.
+
+Every two graphs now bound a simple polygon of positive
+area. The slope condition places the open graphs in
+$W_R(p)\cap W_L(q)$. At base $p$ the matrix is $U_iU_j^*$,
+and at base $q$ the other comparison gives $U_i^*U_j$.
+The auxiliary frame at the other end cancels by
+\eqref{eq:poly-compose}. Both traces are therefore among
+the observables \eqref{eq:poly-trace}.
+
+Suppose all these traces are scalar. Write $\mathsf E$
+for the normalised colour trace and define numerical
+matrices $G,D$ by
+\[
+    G_{ij}1=\mathsf E(U_i^*U_j),\qquad
+    D_{ij}1=\mathsf E(U_jU_i^*).
+\]
+Both are strictly positive by independence and faithfulness
+of the partial trace on positive matrices. Put
+$V_i=\sum_j U_j(G^{-1/2})_{ji}$. Arrange the $N^2$ entries
+of $V_i/\sqrt N$ as a column defining an operator
+$A_i\colon\HH\to\HH^{\oplus N^2}$. By the first Gram identity
+$A_i^*A_j=\delta_{ij}1$, so $\sum_i A_i A_i^*\le1$.
+Summing the diagonal entries in this last inequality gives
+\[
+    \operatorname{Tr}(G^{-1}D)\,1
+       =\sum_i\mathsf E(V_iV_i^*)\le N^2 1 .
+\]
+Applying the same argument to the adjoints transposes
+and exchanges the two Gram matrices, giving
+$\operatorname{Tr}(D^{-1}G)\le N^2$. Summing the eigenvalues
+of $G^{-1/2}DG^{-1/2}$ and their reciprocals therefore gives
+\[
+    2m\le\operatorname{Tr}(G^{-1}D)
+            +\operatorname{Tr}(D^{-1}G)\le2N^2 .
+\]
+This contradicts $m>N^2$ and proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:two-build}]\phantomsection\label{proof:two-build}
+Proposition~\ref{enlarge} and its proof give the local net,
+the vacuum and spectral assertions, and the strict inclusion
+of the density sector. Proposition~\ref{thm:planar-polygons}
+constructs the stated transports and traces within that net.
+\end{proof}
+
+\subsection{Type of the central components}\label{sec:types}
+
+The following fact allows us to use the small-scale tests of H
+in the Wilson-line representation.
+
+\begin{lemma}\label{point-trivial}
+In a local positive-energy net with a globally cyclic,
+unique vacuum and strongly continuous translations, every
+wedge is cyclic for the vacuum. The vacuum separates bounded
+double cones, and the algebra in the intersection of all
+double cones about any one point is scalar.
+\end{lemma}
+\begin{proof}
+A vector orthogonal to a wedge acting on the vacuum pairs to
+zero with $V(x)A\Omega$ for all $x$ in an open set, for any
+fixed bounded local $A$. Indeed the localisation of $A$
+can be translated strictly into the wedge. Boundary uniqueness
+successively along a basis of timelike translations and the
+spectrum condition give vanishing for all $x$. Use global
+cyclicity. A spacelike separated wedge therefore proves
+separation for a bounded cone.
+
+Let $X=X^*$ belong to all cones about zero and put
+$F(t,x)=(X\Omega,V(t,x)X\Omega)$. Its imaginary part
+vanishes for $|x|>|t|$ by locality of the two point
+intersections and translation invariance of the vacuum.
+It is continuous and zero at the origin. For a real even
+Schwartz function $h$ with strictly positive Fourier
+transform, this implies, in spatial dimension at least one,
+\[
+ \lim_{\epsilon\downarrow0}\epsilon^{-2}
+  \int_0^\epsilon\int h(x)\operatorname{Im}F(t,x)\,\dd x\,\dd t=0 .
+\]
+Indeed the volume of the spatial support at time $t$ is
+$O(t^{d-1})$ and the supremum there tends to zero. In the
+joint spectral measure of $X\Omega$ the same expression
+integrates
+$\widehat h(p)(1-\cos(\epsilon E))/(\epsilon^2 E)$,
+with value zero at $E=0$. Fatou's lemma for this nonnegative
+function forces its limiting integral of $\widehat h(p)E/2$
+to vanish. The cone bound and uniqueness now give
+$X\Omega\in\C\Omega$. Separation proves the claim.
+\end{proof}
+
+\begin{proposition}\label{extension-type}
+In the planar extension of Proposition~\ref{enlarge}, the central
+decomposition of each double-cone algebra consists almost
+everywhere of type $\mathrm{III}_1$ factors.
+\end{proposition}
+\begin{proof}
+Use the bounded local scalar tests and boost averages of
+H, Lemma 3.1. They are bounded functions of the original
+segment generators, which are among those of the Wilson
+net by Proposition~\ref{enlarge}. The ordinary
+cyclic space reduces these operators and their adjoints
+and carries its original representation of the group.
+Hence the tests $X_r$ in that lemma have lifts localised
+in the same shrinking cones and the same vacuum vectors.
+
+The reflected partners $Y_r$ have such lifts too. Apply
+the geometric reflection reversing time and the first
+spatial coordinate, implemented antiunitarily by complex
+conjugation of Euclidean words and reversal of the first
+spatial coordinate. This operation is an isometry by
+the real reflected Gram identities. It carries the spatial
+letters and their boosts to the reflected generators,
+as follows from the local rotation action on the smooth
+core of H, \S1.2. It preserves the globally cyclic subspace.
+On the ordinary space it is exactly the antiunitary in H,
+Theorem 2.5. We use its geometric action in the extension
+and the Tomita formulas only in the ordinary space. Thus
+both the estimates in (H.14) and the membership
+$Y_r\in\AAO_{\rm ext}(D)'$ continue to hold.
+
+At fixed accuracy the three positive operators used after
+(H.14) are uniformly bounded and localised inside cones
+shrinking to the same point. By Lemma~\ref{point-trivial}
+their weak limit points are scalar. This supplies the
+scalar limits used in H, Lemma 3.1, in the enlarged space.
+The vacuum is cyclic and separating by Proposition~\ref{enlarge}.
+The three positive operators commute with the centre, since
+$X_r$ and $Y_r$ do. The countable convex combinations in
+H, Lemma 3.1, therefore give the same lower norm and upper
+error bounds for every vector in almost every fibre.
+The modular spectral argument of that lemma proves the
+assertion.
+\end{proof}
+
+\subsection{Wedge duality for the line net}\label{sec:wedgemod}
+
+Here is a direct use of the two cuts for modular theory.
+Write $y$ for Euclidean time and $x$ for the spatial coordinate. Let
+$W=\{x>|t|\}$ and $W_-=-W$ in Minkowski coordinates.
+Let $M(W)$ be generated by the double-cone algebras with
+closures in $W$, on the globally cyclic space of the
+extension. Put
+\[
+        U(\Lambda(s))=e^{isK},\qquad
+   \Lambda(s)(t,x)=(t\cosh s+x\sinh s,x\cosh s+t\sinh s).
+\]
+The Euclidean local flow at $s=i\theta$ acts by
+$R_\theta(y,x)=(y\cos\theta+x\sin\theta,
+                         x\cos\theta-y\sin\theta)$.
+Let $J$ be complex conjugation of Euclidean observables
+combined with reversal of $x$. It induces an antiunitary
+involution by the real Gram identities. It sends $K$ to
+$-K$ by the local rotation formula, commutes with the
+real boosts as an antiunitary and interchanges the wedge
+algebras by the geometric action on the generators.
+
+\begin{proposition}\label{pathBW}
+For the planar line net of Proposition~\ref{enlarge}, the
+vacuum is standard for $M(W)$ and
+\[
+           S_W=J e^{-\pi K},\qquad
+           \Delta_W^{it}=U(\Lambda(-2\pi t)),\qquad
+           M(W)'=M(W_-).
+\]
+If the vacuum is unique, every wedge algebra is a factor.
+\end{proposition}
+
+\begin{proof}
+By the cyclicity argument of Lemma~\ref{point-trivial},
+which uses no uniqueness, the two opposite wedges are
+cyclic and separating. We first work on the full reflection
+space before restricting to the globally cyclic sector.
+
+\paragraph{A core from an open quadrant.}
+Write $T_*=e^{\pi K/2}$. For a word $P$ supported in
+$y>0,x<0$ put $\xi=[P]$. Then
+\[
+        T_*\xi=[R_{-\pi/2}P],\qquad
+        R_{-\pi/2}(y,x)=(-x,y).
+\]
+Indeed the entire quarter turn, including a small extension
+at either end, stays in positive time. Use the local action
+on smooth integrals of words of H, \S1.2, first on this arc
+with a small common margin. Approximation by group tests
+and closedness give the formula for the word, including the
+extended arc. In particular $\xi$ belongs to the domains
+of $e^{(\pi/2+\delta)K}$ and $e^{-\delta K}$ for some
+$\delta>0$ depending on its support.
+
+These quadrant vectors span a core for $T_*$. They are
+total by spatial translation analyticity. Every positive-time
+word can be moved into the left quadrant by spatial translation.
+A positive time margin and the spectrum condition give spatial
+analyticity on an open strip, so orthogonality to the quadrant
+vectors implies orthogonality to every translate of the word.
+If a continuous linear functional on the graph of $T_*$
+vanishes on their span, its value on
+$e^{isK}\xi$ is holomorphic in a neighbourhood of the
+entire real axis by the two extra margins. At small purely
+imaginary $s$ the rotated word stays in the open quadrant,
+so the function vanishes, and hence vanishes for all real
+$s$. Gaussian averaging in $s$ gives the same conclusion
+on $e^{-bK^2}\xi$ for every $b>0$. This multiplier maps
+Hilbert norm to graph norm and converges to one on the
+graph as $b\downarrow0$. Totality now proves the claim.
+
+\paragraph{The quarter-turn identity for a compression.}
+Let $B$ be a compression of a contraction acting on the
+right time-boundary variables. Use (H.7) with the sides
+interchanged and both outside words equal to the unit.
+The resulting functional on the left reflection space has
+norm at most one by the squared-kernel estimate there.
+Identify that space with the time reflection space by
+$R_{-\pi/2}$. For a representing vector $w$ the two values
+at $P$ and $\Theta P$ read
+\begin{equation}\label{quarter}
+       (w,T_*\xi)=(B^*\Omega,\xi),\qquad
+       (w,J T_*\xi)=(\xi,B\Omega).
+\end{equation}
+In the second equality $R_{-\pi/2}\Theta P$ gives precisely
+the conjugate and spatial reversal of $R_{-\pi/2}P$.
+The same assertion holds for compressions of contractions
+in the strong closure of the right boundary algebra:
+use Kaplansky density and a weakly convergent subnet of
+the representing vectors. The two limits involve only
+matrix elements of $B$ and $B^*$. Since $T_*$ is self-adjoint
+and the tested vectors form a core, \eqref{quarter} gives
+\[
+ T_* w=B^*\Omega,\quad T_* J w=B\Omega,\qquad
+                  J e^{-\pi K} B\Omega=B^*\Omega .
+\]
+For the last step use $T_*^{-1}J=JT_*$ twice, first on $w$
+to obtain $T_*^{-1}B\Omega=Jw$. Thus the domain of the
+full exponential is part of the conclusion.
+
+By the projection lift in (H.10) the identity holds for
+every projection in the algebra of bounded right strict-margin
+generators of Proposition~\ref{enlarge}. Norm approximation by finite
+linear combinations of projections and closedness give the identity
+for that algebra. Both adjunction and the candidate Tomita operator
+are antilinear.
+
+\paragraph{From one segment to wedge products.}
+Consider a segment whose assigned closed cone lies in $W$.
+Undo its boost about the wedge vertex. This preserves $W$
+and makes the segment horizontal. Since both tips of the
+assigned cone lie in $W$, its centre $(t,x)$ satisfies $x>|t|+2r$,
+so the generator satisfies the strict margin of H, \S2.2.
+The candidate $J e^{-\pi K}$ commutes with real wedge boosts,
+so the identity holds separately on all these bounded
+generators, their adjoints and all their real boost translates.
+The frame just used may be different for each generator.
+
+For such a bounded generator $A$ take its normalised Gaussian
+average $A_b$ under $\alpha_s=\operatorname{Ad}e^{isK}$,
+with variance $b>0$. It belongs to $M(W)$ and is entire
+for this action by translating the averaging kernel.
+The graph identity passes to $A_b\Omega$ by integration.
+Consequently
+\[
+                  \alpha_{i\pi}(A_b)\Omega=J A_b^*\Omega.
+\]
+For two entire elements $A,B$ already satisfying this last
+identity,
+\[
+ \alpha_{i\pi}(AB)\Omega
+  =\alpha_{i\pi}(A) J B^* J\Omega
+  =J B^* J\,\alpha_{i\pi}(A)\Omega
+  =J(AB)^*\Omega .
+\]
+Indeed $\alpha_{i\pi}(A)$ is still in $M(W)$ by analytic
+continuation and $JB^*J$ belongs to the opposite wedge.
+This proves the identity on products without assuming a
+common strict-margin frame. Taking $b\downarrow0$ gives
+strong convergence of each average and its adjoint.
+Finite products, then bounded strong-star approximation
+and closedness give $S_W\subset J e^{-\pi K}$.
+The passage to the globally cyclic sector is legitimate
+throughout: its projection commutes with the real group
+and the bounded generators, and its range is preserved
+by $J$.
+
+Finally $M(W)\Omega$ is dense and invariant under the real
+boosts. It is contained in the domain of $J e^{-\pi K}$
+by the inclusion just proved. It is a core there: for
+$A\in M(W)$ the Gaussian average of $e^{isK}A\Omega$
+belongs to $M(W)\Omega$, and $e^{-b K^2}$ maps Hilbert
+norm continuously to the graph norm of $e^{-\pi K}$.
+Approximate any vector by $M(W)\Omega$ before applying
+the average and then let $b\downarrow0$ on the exponential
+domain. Thus the inclusion is equality. Polar decomposition
+and the Tomita--Takesaki commutant identity give both
+formulas, since $JM(W)J=M(W_-)$. The proof of wedge
+factoriality at the end of H, Theorem 2.5, now applies
+verbatim when the vacuum is unique.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:two-structure}]\phantomsection\label{proof:two-structure}
+Cyclicity and separation follow from Proposition~\ref{enlarge}.
+The bounded approximations of the rotated letters within each
+positive margin allow us to apply H, Theorems~6.4 and~6.6,
+on the line sector. These give nuclearity of all orders and
+the split property. By Proposition~\ref{extension-type} and
+the hyperfiniteness conclusion of H, Theorem~6.6, almost every
+central component of each double cone is isomorphic to
+$R_\infty$. Proposition~\ref{thm:planar-factor} makes the
+decomposition trivial at every radius. The wedge assertions
+follow from Proposition~\ref{pathBW}.
+\end{proof}
+
+\end{document}
