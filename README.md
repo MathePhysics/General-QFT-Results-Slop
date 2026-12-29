@@ -2,7 +2,7 @@
 
 This repository contains AI-generated results on classical problems in constructive quantum field theory. The manuscripts are **works in progress**. However, each has been thoroughly audited by LLMs.
 
-## Results for $\Phi^4_3$
+## Results on $\Phi^4_3$
 
 The results below hold for infinite-volume $\Phi^4_3$ in the high-temperature phase, where $\lambda > 0$ and $\mu > \mu_{c}(\lambda)$.
 
@@ -16,7 +16,7 @@ The results below hold for infinite-volume $\Phi^4_3$ in the high-temperature ph
 [factoriality]: Phi43/Phi43_Factoriality.pdf
 [equivalence]: Phi43/Phi43_Equivalence.pdf
 
-## Yang–Mills–Higgs theory
+## Results on Yang–Mills–Higgs$_{2,3}$
 
 The planar results assume the large-subtraction-mass construction for fixed $SU(N)$, $N\geq 2$, with one fundamental Higgs field and positive gauge and quartic couplings.
 
@@ -25,7 +25,7 @@ The planar results assume the large-subtraction-mass construction for fixed $SU(
 | Local algebras in two dimensions | In the Wilson-line vacuum net, every double-cone algebra is the hyperfinite type $\mathrm{III}_1$ factor. Every double cone contains a simple spacelike Wilson polygon with non-scalar based trace. | [Theorems A and B](YM-Higgs_2,3/Wilson_Factoriality_2D.pdf) · [Source](YM-Higgs_2,3/Wilson_Factoriality_2D.tex) |
 | Reconstruction in two and three dimensions | The stated Euclidean inputs give local nets and Wightman fields. In each unique-vacuum representation the radius argument gives factoriality at almost every proper radius. The planar density net and the three-dimensional nets retain this qualification. | [Theorems 1.1, 2.4 and 3.10](YM-Higgs_2,3/Haag_Kastler_2D_3D.pdf) · [Source](YM-Higgs_2,3/Haag_Kastler_2D_3D.tex) |
 
-## Yang–Mills–Chern–Simons theory in three dimensions
+## Results on Yang–Mills–Chern–Simons$_{3}$
 
 The manuscript treats $SU(N)$ for fixed $N \geq 2$ and integer level $k$ with sufficiently large $\lvert k\rvert$. The coupling and level stay fixed as the lattice spacing tends to zero and the volume tends to infinity along selected subsequences.
 
