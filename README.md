@@ -4,7 +4,7 @@ This repository contains AI-generated results on classical problems in construct
 
 |Research Programme|Main Topics|Manuscripts|
 |---|---|---|
-|[$\Phi^4_3$](Phi4_3/README.md)|Hamiltonian and Euclidean constructions, local algebras|2|
+|[Φ⁴₃](Phi4_3/README.md)|Hamiltonian and Euclidean constructions, local algebras|2|
 |[Yang–Mills–Higgs](Yang-Mills-Higgs/README.md)|Reconstruction in 2D and 3D, Wilson algebras in 2D|2|
 |[Yang–Mills–Chern–Simons](Yang-Mills-Chern-Simons_3D/README.md)|Mass gap in infinite volume and the pure Chern–Simons limit on the three-torus|2|
 
@@ -19,7 +19,7 @@ The results below hold for infinite-volume $\Phi^4_3$ in the high-temperature ph
 |Essential Self-Adjointness|The Hamiltonian is essentially self-adjoint on both the Wightman domain and the span of Glimm-dressed vectors constructed in the thermodynamic limit.|[Equivalence, Thms. 1.4 and 1.5](Phi4_3/Equivalence/Phi43_Equivalence.pdf)|
 |Nonclosability|Glimm's dressing map from free Fock space to the interacting vacuum space is nonclosable.|[Equivalence, Thm. 1.6](Phi4_3/Equivalence/Phi43_Equivalence.pdf)|
 
-## Results on Yang–Mills–Higgs$_{2,3}$
+## Results on Yang–Mills–Higgs<sub>2,3</sub>
 
 The planar results assume the large-subtraction-mass construction for fixed $SU(N)$, $N\geq 2$, with one fundamental Higgs field and positive gauge and quartic couplings.
 
@@ -28,7 +28,7 @@ The planar results assume the large-subtraction-mass construction for fixed $SU(
 |Reconstruction|The stated Euclidean inputs give local Haag-Kastler nets and Wightman fields.|[Theorems 1.1, 2.4 and 3.10](Yang-Mills-Higgs/Reconstruction_2D_3D/Haag_Kastler_2D_3D.pdf) · [Source](Yang-Mills-Higgs/Reconstruction_2D_3D/Haag_Kastler_2D_3D.tex)|
 |Local Algebras in 2D|In the interacting field net, every double-cone algebra is the hyperfinite type $\mathrm{III}_1$ factor. Every double cone contains a simple spacelike Wilson polygon with non-scalar based trace.|[Theorems A and B](Yang-Mills-Higgs/Factoriality_2D/Wilson_Factoriality_2D.pdf) · [Source](Yang-Mills-Higgs/Factoriality_2D/Wilson_Factoriality_2D.tex)|
 
-## Results on Yang–Mills–Chern–Simons$_{3}$ and Pure Chern–Simons$_{3}$
+## Results on Yang–Mills–Chern–Simons<sub>3</sub> and Pure Chern–Simons<sub>3</sub>
 
 For an anti-Hermitian connection $A$, the Euclidean action is
 
@@ -36,9 +36,9 @@ $$
 \begin{aligned}
 I_k[A]
 &= \frac{1}{4g_{\mathrm{YM}}^2}
-   \int_M h(F_{ij},F_{ij})\,d^3x \\
+   \int_M h(F_{ij},F_{ij})\ d^3x \\
 &\quad + \frac{ik}{4\pi}
-   \int_M \mathrm{tr}\!\left(
+   \int_M \mathrm{tr}\left(
    A\wedge dA+\frac{2}{3}A\wedge A\wedge A\right).
 \end{aligned}
 $$
