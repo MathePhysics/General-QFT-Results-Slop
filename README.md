@@ -38,12 +38,12 @@ I_k[A]
 &= \frac{1}{4g_{\mathrm{YM}}^2}
    \int_M h(F_{ij},F_{ij})\,d^3x \\
 &\quad + \frac{ik}{4\pi}
-   \int_M \operatorname{tr}\!\left(
+   \int_M \mathrm{tr}\!\left(
    A\wedge dA+\frac{2}{3}A\wedge A\wedge A\right).
 \end{aligned}
 $$
 
-Here $F=dA+A\wedge A$, $h(X,Y)=-\operatorname{tr}(XY)$ in the defining representation, and the sum runs over ordered pairs $(i,j)$.
+Here $F=dA+A\wedge A$, $h(X,Y)=-\mathrm{tr}(XY)$ in the defining representation, and the sum runs over ordered pairs $(i,j)$.
 
 ### Mass Gap in Yang–Mills–Chern–Simons Theory at Fixed Coupling
 
