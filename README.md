@@ -2,16 +2,22 @@
 
 This repository contains AI-generated results on classical problems in constructive quantum field theory. The manuscripts are **works in progress**. However, each has been thoroughly audited by LLMs.
 
+|Research Programme|Main Topics|Manuscripts|
+|---|---|---|
+|[$\Phi^4_3$](Phi4_3/README.md)|Hamiltonian and Euclidean constructions, local algebras|2|
+|[Yang–Mills–Higgs](Yang-Mills-Higgs/README.md)|Reconstruction in 2D and 3D, Wilson algebras in 2D|2|
+|[Yang–Mills–Chern–Simons](Yang-Mills-Chern-Simons_3D/README.md)|Mass gap in infinite volume and the pure Chern–Simons limit on the three-torus|2|
+
 ## Results on $\Phi^4_3$
 
 The results below hold for infinite-volume $\Phi^4_3$ in the high-temperature phase, where $\lambda > 0$ and $\mu > \mu_{c}(\lambda)$.
 
 |Problem|Result|Manuscript|
 |---|---|---|
-|Type of Local Algebras|The local field algebra of every double cone is a factor of type $\mathrm{III}_1$.|[Factoriality, Thm. 1.1](Phi43/Phi43_Factoriality.pdf)|
-|Equivalence of the Hamiltonian and Euclidean Constructions|The vacuum representation obtained from the Hamiltonian is unitarily equivalent to the Osterwalder-Schrader reconstruction of the Euclidean field.|[Equivalence, Cor. 1.3](Phi43/Phi43_Equivalence.pdf)|
-|Essential Self-Adjointness|The Hamiltonian is essentially self-adjoint on both the Wightman domain and the span of Glimm-dressed vectors constructed in the thermodynamic limit.|[Equivalence, Thms. 1.4 and 1.5](Phi43/Phi43_Equivalence.pdf)|
-|Nonclosability|Glimm's dressing map from free Fock space to the interacting vacuum space is nonclosable.|[Equivalence, Thm. 1.6](Phi43/Phi43_Equivalence.pdf)|
+|Type of Local Algebras|The local field algebra of every double cone is a factor of type $\mathrm{III}_1$.|[Factoriality, Thm. 1.1](Phi4_3/Factoriality/Phi43_Factoriality.pdf)|
+|Equivalence of the Hamiltonian and Euclidean Constructions|The vacuum representation obtained from the Hamiltonian is unitarily equivalent to the Osterwalder-Schrader reconstruction of the Euclidean field.|[Equivalence, Cor. 1.3](Phi4_3/Equivalence/Phi43_Equivalence.pdf)|
+|Essential Self-Adjointness|The Hamiltonian is essentially self-adjoint on both the Wightman domain and the span of Glimm-dressed vectors constructed in the thermodynamic limit.|[Equivalence, Thms. 1.4 and 1.5](Phi4_3/Equivalence/Phi43_Equivalence.pdf)|
+|Nonclosability|Glimm's dressing map from free Fock space to the interacting vacuum space is nonclosable.|[Equivalence, Thm. 1.6](Phi4_3/Equivalence/Phi43_Equivalence.pdf)|
 
 ## Results on Yang–Mills–Higgs$_{2,3}$
 
@@ -19,30 +25,44 @@ The planar results assume the large-subtraction-mass construction for fixed $SU(
 
 |Problem|Result|Manuscript|
 |---|---|---|
-|Reconstruction|The stated Euclidean inputs give local Haag-Kastler nets and Wightman fields.|[Theorems 1.1, 2.4 and 3.10](YM-Higgs_2,3/Haag_Kastler_2D_3D.pdf) · [Source](YM-Higgs_2,3/Haag_Kastler_2D_3D.tex)|
-|Local Algebras in 2D|In the interacting field net, every double-cone algebra is the hyperfinite type $\mathrm{III}_1$ factor. Every double cone contains a simple spacelike Wilson polygon with non-scalar based trace.|[Theorems A and B](YM-Higgs_2,3/Wilson_Factoriality_2D.pdf) · [Source](YM-Higgs_2,3/Wilson_Factoriality_2D.tex)|
+|Reconstruction|The stated Euclidean inputs give local Haag-Kastler nets and Wightman fields.|[Theorems 1.1, 2.4 and 3.10](Yang-Mills-Higgs/Reconstruction_2D_3D/Haag_Kastler_2D_3D.pdf) · [Source](Yang-Mills-Higgs/Reconstruction_2D_3D/Haag_Kastler_2D_3D.tex)|
+|Local Algebras in 2D|In the interacting field net, every double-cone algebra is the hyperfinite type $\mathrm{III}_1$ factor. Every double cone contains a simple spacelike Wilson polygon with non-scalar based trace.|[Theorems A and B](Yang-Mills-Higgs/Factoriality_2D/Wilson_Factoriality_2D.pdf) · [Source](Yang-Mills-Higgs/Factoriality_2D/Wilson_Factoriality_2D.tex)|
 
-## Results on Yang–Mills–Chern–Simons$_{3}$
+## Results on Yang–Mills–Chern–Simons$_{3}$ and Pure Chern–Simons$_{3}$
 
-The manuscript treats $SU(N)$ for fixed $N \geq 2$ and integer level $k$ with sufficiently large $\lvert k\rvert$. The coupling and level stay fixed as the lattice spacing tends to zero and the volume tends to infinity along selected subsequences.
+For an anti-Hermitian connection $A$, the Euclidean action is
+
+$$
+\begin{aligned}
+I_k[A]
+&= \frac{1}{4g_{\mathrm{YM}}^2}
+   \int_M h(F_{ij},F_{ij})\,d^3x \\
+&\quad + \frac{ik}{4\pi}
+   \int_M \operatorname{tr}\!\left(
+   A\wedge dA+\frac{2}{3}A\wedge A\wedge A\right).
+\end{aligned}
+$$
+
+Here $F=dA+A\wedge A$, $h(X,Y)=-\operatorname{tr}(XY)$ in the defining representation, and the sum runs over ordered pairs $(i,j)$.
+
+### Mass Gap in Yang–Mills–Chern–Simons Theory at Fixed Coupling
+
+The **mass gap** result concerns $SU(N)$ Yang–Mills–Chern–Simons theory for fixed $N\geq 2$ and integer level $k$ with sufficiently large $\lvert k\rvert$. The coupling $g_{\mathrm{YM}}^2>0$ and level stay fixed through the continuum limit on periodic boxes and the subsequent infinite-volume limit, both along selected subsequences.
 
 |Problem|Result|Manuscript|
 |---|---|---|
-|Continuum Mass Gap|In the local theory generated by six gauge-invariant curvature bilinears, each vacuum component has a mass gap of at least $c_N g_{\mathrm{YM}}^2\lvert k\rvert/(2\pi)$, with $c_N>0$.|[Theorem 1](YMCS_3/YMCS_SU_N_structured.pdf) · [Source](YMCS_3/YMCS_SU_N_structured.tex)|
-|Finite-Volume Spectrum|On the selected squares and rectangles, the two-step transfer operator has a low-energy band of fixed finite rank. Its width decays exponentially with the side length, and a positive gap separates it from the remaining spectrum in the limit.|[Theorem 2](YMCS_3/YMCS_SU_N_structured.pdf) · [Source](YMCS_3/YMCS_SU_N_structured.tex)|
-|Compact Gauge Groups|The mass gap and transfer estimates extend to compact groups with nonzero semisimple Lie algebra when the level is integral and its coefficient on every simple factor is sufficiently large in absolute value.|[Theorem 3](YMCS_3/YMCS_SU_N_structured.pdf) · [Source](YMCS_3/YMCS_SU_N_structured.tex)|
+|Mass Gap in Infinite Volume|In the local theory on $\mathbb R^{2,1}$ generated by six gauge-invariant curvature bilinears, each vacuum component has a mass gap $\Delta\geq c_N g_{\mathrm{YM}}^2\lvert k\rvert/(2\pi)$, with $c_N>0$.|[Theorem 1](Yang-Mills-Chern-Simons_3D/01_Mass_Gap/Mass_Gap.pdf) · [Source](Yang-Mills-Chern-Simons_3D/01_Mass_Gap/Mass_Gap.tex)|
+|Spectrum on $\mathbb T^2$|As the selected spatial tori grow, the low-energy band of fixed finite rank narrows exponentially. A positive gap separates it from the remaining spectrum in the limit.|[Theorem 2](Yang-Mills-Chern-Simons_3D/01_Mass_Gap/Mass_Gap.pdf) · [Source](Yang-Mills-Chern-Simons_3D/01_Mass_Gap/Mass_Gap.tex)|
 
-## Results on Chern–Simons$_{3}$
+### Pure Chern–Simons Theory on the Three-Torus
 
-For each compact connected simple gauge group and fixed finite list of Wilson colours, the results hold at integral bosonic levels $k$ with sufficiently large $\lvert k\rvert$.
+The pure Chern–Simons construction uses the short-distance estimates of the mass-gap manuscript. It treats compact connected simple gauge groups on a fixed three-torus at integral bosonic levels with sufficiently large $\lvert k\rvert$.
 
 |Problem|Result|Manuscript|
 |---|---|---|
-|Existence of Euclidean Continuum Chern–Simons Theory on $\mathbb{T}^3$|The renormalised expectations of framed Wilson links converge in the pure lattice theory.|[Theorem 1.1](YM-CS/Chern_Simons_Continuum_Limit.pdf) · [Source](YM-CS/Chern_Simons_Continuum_Limit.tex)|
-|Agreement with the Large-Coupling Yang–Mills Limit|Take the UV limit of Yang–Mills–Chern–Simons theory at fixed coupling first. Sending the coupling to infinity then gives the same Wilson-link expectations.|[Theorem 1.3](YM-CS/Chern_Simons_Continuum_Limit.pdf) · [Source](YM-CS/Chern_Simons_Continuum_Limit.tex)|
-|Agreement with Hamiltonian Quantisation|For simply connected groups, Osterwalder–Schrader reconstruction recovers the canonically quantised Wilson operators on the torus.|[Sections 3 and 11.2](YM-CS/Chern_Simons_Continuum_Limit.pdf) · [Source](YM-CS/Chern_Simons_Continuum_Limit.tex)|
-|Atiyah–Segal Axioms|The continuum theory satisfies the Atiyah–Segal axioms with the signature anomaly accounted for. A gravitational correction gives a reflection-positive theory on metric bordisms.|[Theorems 1.4 and 19.2](YM-CS/Chern_Simons_Continuum_Limit.pdf) · [Source](YM-CS/Chern_Simons_Continuum_Limit.tex)|
-|Dependence on the Lattice Geometry|Changing the arrangement of cubes inside a shrinking region can change the partition function even after volume renormalisation.|[Theorem 20.1](YM-CS/Chern_Simons_Continuum_Limit.pdf) · [Source](YM-CS/Chern_Simons_Continuum_Limit.tex)|
+|Pure Chern–Simons Theory on $\mathbb T^3$|With no Yang–Mills term, renormalised expectations of framed Wilson links converge. For simply connected groups the limits are normalised Reshetikhin–Turaev invariants.|[Theorem 1.1](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.pdf) · [Source](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.tex)|
+|Large-Coupling Limit on $\mathbb T^3$|Take the continuum limit of Yang–Mills–Chern–Simons theory at fixed coupling. Sending $g_{\mathrm{YM}}^2\to\infty$ at fixed geometry and level then gives the same expectations.|[Theorem 1.3](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.pdf) · [Source](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.tex)|
+|State Spaces on Surfaces|Sewing gives finite-dimensional state spaces on closed surfaces of arbitrary genus.|[Theorem 1.4](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.pdf) · [Source](Yang-Mills-Chern-Simons_3D/02_Chern_Simons_Limit/Chern_Simons_Limit.tex)|
 
 ## Licence
 
